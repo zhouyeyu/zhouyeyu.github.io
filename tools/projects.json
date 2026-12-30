@@ -1,0 +1,106 @@
+[
+  {
+    "name": "JieJu",
+    "alternateName": "解句",
+    "url": "https://zhouyeyu.com/tools/jieju/",
+    "description": "打开 PDF 或 EPUB，选中一句话，看假名、译文和句子结构。把生词连同原句存下来，复习时还能回到书里。",
+    "summary_en": "A local-first PDF and EPUB reader for language learners. Read Japanese with furigana, explore sentence structure and save vocabulary in context.",
+    "codeRepository": "https://github.com/zhouyeyu/JieJu",
+    "license": "Apache-2.0",
+    "version": "0.0.1",
+    "prerelease": true,
+    "release": "https://github.com/zhouyeyu/JieJu/releases/tag/v0.0.1",
+    "files": [
+      "JieJu-0.0.1-macOS-arm64.dmg",
+      "JieJu-0.0.1-macOS-arm64.dmg.sha256"
+    ],
+    "package": "JieJu-0.0.1-macOS-arm64.dmg",
+    "platform": "macOS 14+ · Apple Silicon",
+    "installation": "Apple 芯片 Mac 可在发行页下载开发预览 DMG，并用同页的 .sha256 文件核对。源码构建需要 macOS 14 以上和 Xcode 16 以上。使用本地解析还要单独安装 Ollama 和模型。",
+    "cautions": "v0.0.1 只有临时签名，未经 Apple 公证。系统可能阻止打开，请保留系统安全保护。Windows 版需按开发指南自行构建。",
+    "docs": {
+      "README": "https://github.com/zhouyeyu/JieJu#readme",
+      "Windows 开发指南": "https://github.com/zhouyeyu/JieJu/blob/main/Apps/Windows/README.md",
+      "构建指南": "https://github.com/zhouyeyu/JieJu/blob/main/Docs/BUILDING.md",
+      "隐私说明": "https://github.com/zhouyeyu/JieJu/blob/main/PRIVACY.md"
+    },
+    "markdown": "https://zhouyeyu.com/tools/jieju/guide.md"
+  },
+  {
+    "name": "PodSwitch",
+    "alternateName": "PodSwitch",
+    "url": "https://zhouyeyu.com/tools/podswitch/",
+    "description": "在 Mac 上双击任意一侧的 Option 键，在 AirPods 通透和降噪之间切换。刚在耳机上换过模式，快捷键也跟得上。",
+    "summary_en": "A native Mac menu bar app that reads the current AirPods listening mode and switches between Transparency and Noise Cancellation with a double tap of either Option key.",
+    "codeRepository": "https://github.com/zhouyeyu/PodSwitch",
+    "license": "MIT",
+    "version": "1.1.0",
+    "prerelease": false,
+    "release": "https://github.com/zhouyeyu/PodSwitch/releases/tag/v1.1.0",
+    "files": [
+      "PodSwitch-1.1.0-universal.zip",
+      "PodSwitch-1.1.0-universal.zip.sha256"
+    ],
+    "package": "PodSwitch-1.1.0-universal.zip",
+    "platform": "macOS 13+ · Universal",
+    "installation": "下载通用 ZIP，解压后将 PodSwitch 拖入「应用程序」。如果正在升级，先退出旧版。校验文件和 ZIP 放在同一目录，再执行下方命令。",
+    "cautions": "使用临时签名，未经 Apple 公证。切换功能依赖未公开的 Core Audio 属性，系统升级和耳机型号可能影响兼容性。",
+    "docs": {
+      "README": "https://github.com/zhouyeyu/PodSwitch#readme",
+      "中文说明": "https://github.com/zhouyeyu/PodSwitch/blob/main/README.zh-Hans.md",
+      "使用指南": "https://github.com/zhouyeyu/PodSwitch/blob/main/docs/guide.md"
+    },
+    "markdown": "https://zhouyeyu.com/tools/podswitch/guide.md"
+  },
+  {
+    "name": "NCM Dice",
+    "alternateName": "云音乐骰子",
+    "url": "https://zhouyeyu.com/tools/ncm-dice/",
+    "description": "给 Mac 版网易云音乐的播放模式按钮加两颗骰子。每次切歌重新抽取，也可以跳过当前曲目，或用同一个种子重现顺序。",
+    "summary_en": "A macOS launcher for NetEase Cloud Music. Draw a fresh random track at each skip, exclude immediate repeats or replay a sequence with a seed.",
+    "codeRepository": "https://github.com/zhouyeyu/NCM-Dice",
+    "license": "MIT",
+    "version": "0.3.0",
+    "prerelease": true,
+    "release": "https://github.com/zhouyeyu/NCM-Dice/releases/tag/v0.3.0",
+    "files": [
+      "NCM-Dice-0.3.0-macOS-arm64.zip",
+      "NCM-Dice-0.3.0-source.zip",
+      "SHA256SUMS"
+    ],
+    "package": "NCM-Dice-0.3.0-macOS-arm64.zip",
+    "platform": "macOS 13+ · Apple Silicon",
+    "installation": "官方客户端需安装在 /Applications/NeteaseMusic.app。使用 ⌘Q 完全退出播放器，通过云音乐骰子启动。打开原客户端即可恢复原本的播放行为。预编译版仅面向 Apple 芯片。",
+    "cautions": "通过启动器运行时会开启本机 Chromium 调试端口，其他本机进程可能访问已登录的播放器。请只在可信的 Mac 上使用，完全退出播放器可关闭端口。预览包未经 Apple 公证。",
+    "docs": {
+      "README": "https://github.com/zhouyeyu/NCM-Dice#readme",
+      "安全说明": "https://github.com/zhouyeyu/NCM-Dice/blob/main/SECURITY.md",
+      "开发与测试": "https://github.com/zhouyeyu/NCM-Dice/blob/main/Docs/Development.md"
+    },
+    "markdown": "https://zhouyeyu.com/tools/ncm-dice/guide.md"
+  },
+  {
+    "name": "NTFS4Mac",
+    "alternateName": "NTFS4Mac",
+    "url": "https://zhouyeyu.com/tools/ntfs4mac/",
+    "description": "在 Mac 上查看已连接的 NTFS 宗卷，确认目标后重新挂载为可读写，再从访达打开。也提供命令行工具。",
+    "summary_en": "A macOS utility and command-line tool for detecting NTFS volumes and remounting them read-write with fuse-t and ntfs-3g.",
+    "codeRepository": "https://github.com/zhouyeyu/NTFS4Mac",
+    "license": "MIT",
+    "version": "1.0.0",
+    "prerelease": false,
+    "release": "https://github.com/zhouyeyu/NTFS4Mac/releases/tag/v1.0.0",
+    "files": [
+      "NTFS4Mac-1.0.0.dmg"
+    ],
+    "package": "NTFS4Mac-1.0.0.dmg",
+    "platform": "macOS 14+ · fuse-t",
+    "installation": "从发行页获取 DMG。按仓库文档准备依赖，将应用拖入「应用程序」。命令行工具另按 README 安装，下面两条命令只查询设备和挂载状态。",
+    "cautions": "项目标明测试环境为 macOS 26，部分较早版本未经完整测试。读写操作会影响真实数据。若磁盘异常、加密或休眠状态未解除，先停止写入并检查磁盘。",
+    "docs": {
+      "README": "https://github.com/zhouyeyu/NTFS4Mac#readme",
+      "中文说明": "https://github.com/zhouyeyu/NTFS4Mac/blob/main/README_CN.md"
+    },
+    "markdown": "https://zhouyeyu.com/tools/ntfs4mac/guide.md"
+  }
+]

@@ -1,0 +1,16 @@
+# 于昼夜 · Open Source Tools
+
+> Four open-source projects by [zhouyeyu](https://github.com/zhouyeyu). Check the linked releases for current builds and compatibility.
+
+## Tools
+
+- [解句 JieJu · 本地优先的 PDF 与 EPUB 日语阅读器](https://zhouyeyu.com/tools/jieju/) — A local-first PDF and EPUB reader for language learners. Read Japanese with furigana, explore sentence structure and save vocabulary in context. [v0.0.1 开发预览](https://github.com/zhouyeyu/JieJu/releases/tag/v0.0.1) · [Markdown](https://zhouyeyu.com/tools/jieju/guide.md)
+- [PodSwitch · 双击 Option 切换 AirPods 降噪与通透](https://zhouyeyu.com/tools/podswitch/) — A native Mac menu bar app that reads the current AirPods listening mode and switches between Transparency and Noise Cancellation with a double tap of either Option key. [v1.1.0 正式发布](https://github.com/zhouyeyu/PodSwitch/releases/tag/v1.1.0) · [Markdown](https://zhouyeyu.com/tools/podswitch/guide.md)
+- [云音乐骰子 NCM Dice · Mac 版网易云音乐真随机与不连播](https://zhouyeyu.com/tools/ncm-dice/) — A macOS launcher for NetEase Cloud Music. Draw a fresh random track at each skip, exclude immediate repeats or replay a sequence with a seed. [v0.3.0 开发预览](https://github.com/zhouyeyu/NCM-Dice/releases/tag/v0.3.0) · [Markdown](https://zhouyeyu.com/tools/ncm-dice/guide.md)
+- [NTFS4Mac · Mac 上的 NTFS 硬盘读写挂载工具](https://zhouyeyu.com/tools/ntfs4mac/) — A macOS utility and command-line tool for detecting NTFS volumes and remounting them read-write with fuse-t and ntfs-3g. [v1.0.0 正式发布](https://github.com/zhouyeyu/NTFS4Mac/releases/tag/v1.0.0) · [Markdown](https://zhouyeyu.com/tools/ntfs4mac/guide.md)
+
+## References
+
+- [Project data](https://zhouyeyu.com/tools/projects.json)
+- [Detailed guides](https://zhouyeyu.com/tools/llms-full.txt)
+- [Blog](https://zhouyeyu.com/)

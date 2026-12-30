@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PodSwitch · 双击 Option 切换 AirPods 降噪与通透 | 于昼夜</title>
+<meta name="description" content="在 Mac 上双击任意一侧的 Option 键，在 AirPods 通透和降噪之间切换。刚在耳机上换过模式，快捷键也跟得上。"><link rel="canonical" href="https://zhouyeyu.com/tools/podswitch/">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://zhouyeyu.com/tools/podswitch/"><meta property="og:title" content="PodSwitch · 双击 Option 切换 AirPods 降噪与通透">
+<meta property="og:description" content="在 Mac 上双击任意一侧的 Option 键，在 AirPods 通透和降噪之间切换。刚在耳机上换过模式，快捷键也跟得上。"><meta property="og:image" content="https://zhouyeyu.com/tools/podswitch/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/sun.svg"><link rel="alternate" type="text/markdown" href="guide.md">
+<link rel="alternate" type="application/json" href="../projects.json" title="Open tools">
+<link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/demo.js"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://zhouyeyu.com/tools/podswitch/#app",
+      "name": "PodSwitch",
+      "url": "https://zhouyeyu.com/tools/podswitch/",
+      "description": "在 Mac 上双击任意一侧的 Option 键，在 AirPods 通透和降噪之间切换。刚在耳机上换过模式，快捷键也跟得上。",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "author": {
+        "@type": "Person",
+        "name": "于昼夜",
+        "url": "https://zhouyeyu.com/",
+        "sameAs": "https://github.com/zhouyeyu"
+      },
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 13+ · Universal",
+      "softwareVersion": "1.1.0",
+      "releaseNotes": "https://github.com/zhouyeyu/PodSwitch/releases/tag/v1.1.0",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://github.com/zhouyeyu/PodSwitch/releases/tag/v1.1.0"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "PodSwitch",
+      "url": "https://zhouyeyu.com/tools/podswitch/",
+      "description": "在 Mac 上双击任意一侧的 Option 键，在 AirPods 通透和降噪之间切换。刚在耳机上换过模式，快捷键也跟得上。",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "author": {
+        "@type": "Person",
+        "name": "于昼夜",
+        "url": "https://zhouyeyu.com/",
+        "sameAs": "https://github.com/zhouyeyu"
+      },
+      "codeRepository": "https://github.com/zhouyeyu/PodSwitch",
+      "programmingLanguage": [
+        "Objective-C"
+      ],
+      "targetProduct": {
+        "@id": "https://zhouyeyu.com/tools/podswitch/#app"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "zh-Hans",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "如果耳机现在处于自适应模式呢？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在自适应或关闭状态下，首次双击会切到降噪。每次切换都会先读取设备当前状态。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "需要辅助功能权限吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "项目通过修饰键状态和输入事件计数识别双击，不读取输入的文本。项目说明写明无需辅助功能或输入监控权限。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "切换失败时先检查什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先确认 AirPods 是当前音频输出，再检查快捷键是否暂停，尝试把间隔调到 500 毫秒。部分设备不提供所需的属性。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "于昼夜",
+          "item": "https://zhouyeyu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PodSwitch",
+          "item": "https://zhouyeyu.com/tools/podswitch/"
+        }
+      ]
+    }
+  ]
+}</script></head>
+<body class="podswitch">
+<header><div class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 32 32" fill="currentColor"><path d="M2 17a14 14 0 0 1 28 0Zm0 2h28l-1 3H3Zm3 5h22l-3 3H8Z"/></svg> 于昼夜</a>
+<nav aria-label="开源工具"><a href="../jieju/">JieJu</a><a href="../podswitch/" aria-current="page">PodSwitch</a><a href="../ncm-dice/">NCM Dice</a><a href="../ntfs4mac/">NTFS4Mac</a></nav><a class="source" href="https://github.com/zhouyeyu/PodSwitch">GitHub ↗</a></div></header>
+<main class="wrap">
+<section class="hero"><div class="intro">
+<small class="kicker">02 / 04　——　AUDIO & SHORTCUTS</small>
+<h1>Pod<em>Switch</em></h1><h2>双击 ⌥，听见身边的声音。</h2><p>在 Mac 上双击任意一侧的 Option 键，在 AirPods 通透和降噪之间切换。刚在耳机上换过模式，快捷键也跟得上。</p>
+<div class="buttons"><a class="primary" href="#get">获取 Mac 版　↓</a><a href="https://github.com/zhouyeyu/PodSwitch">查看源码　↗</a></div>
+<div class="meta"><span>v1.1.0 · 正式发布</span>macOS 13+ · Universal</div>
+</div><div class="stage"><div class="sound"><div class="wave" aria-hidden="true"><i style="--h:4%;--t:-0.0s"></i><i style="--h:9%;--t:-0.08s"></i><i style="--h:16%;--t:-0.16s"></i><i style="--h:26%;--t:-0.24s"></i><i style="--h:13%;--t:-0.32s"></i><i style="--h:9%;--t:-0.4s"></i><i style="--h:34%;--t:-0.48s"></i><i style="--h:50%;--t:-0.56s"></i><i style="--h:36%;--t:-0.64s"></i><i style="--h:14%;--t:-0.72s"></i><i style="--h:26%;--t:-0.8s"></i><i style="--h:43%;--t:-0.88s"></i><i style="--h:65%;--t:-0.96s"></i><i style="--h:53%;--t:-1.04s"></i><i style="--h:22%;--t:-1.12s"></i><i style="--h:10%;--t:-1.2s"></i><i style="--h:35%;--t:-1.28s"></i><i style="--h:63%;--t:-1.36s"></i><i style="--h:79%;--t:-1.44s"></i><i style="--h:56%;--t:-1.52s"></i><i style="--h:24%;--t:-1.6s"></i><i style="--h:18%;--t:-1.68s"></i><i style="--h:45%;--t:-1.76s"></i><i style="--h:82%;--t:-1.84s"></i><i style="--h:100%;--t:-1.92s"></i><i style="--h:82%;--t:-2.0s"></i><i style="--h:45%;--t:-2.08s"></i><i style="--h:18%;--t:-2.16s"></i><i style="--h:24%;--t:-2.24s"></i><i style="--h:56%;--t:-2.32s"></i><i style="--h:79%;--t:-2.4s"></i><i style="--h:63%;--t:-2.48s"></i><i style="--h:35%;--t:-2.56s"></i><i style="--h:10%;--t:-2.64s"></i><i style="--h:22%;--t:-2.72s"></i><i style="--h:53%;--t:-2.8000000000000003s"></i><i style="--h:65%;--t:-2.88s"></i><i style="--h:43%;--t:-2.96s"></i><i style="--h:26%;--t:-3.04s"></i><i style="--h:14%;--t:-3.12s"></i><i style="--h:36%;--t:-3.2s"></i><i style="--h:50%;--t:-3.2800000000000002s"></i><i style="--h:34%;--t:-3.36s"></i><i style="--h:9%;--t:-3.44s"></i><i style="--h:13%;--t:-3.52s"></i><i style="--h:26%;--t:-3.6s"></i><i style="--h:16%;--t:-3.68s"></i><i style="--h:9%;--t:-3.7600000000000002s"></i><i style="--h:4%;--t:-3.84s"></i></div>
+ <button class="key" aria-label="模拟双击 Option" id="option"><span>⌥</span>option</button>
+ <div class="status" aria-live="polite"><small>AIRPODS PRO</small><strong>通透模式</strong></div>
+ <div class="switch"><button aria-pressed="true">通透</button><button aria-pressed="false">降噪</button></div></div>
+<div class="hint"><span>交互示例</span>　点按键帽或双击 Option，模拟切换</div></div></section>
+<nav class="strip" aria-label="本页"><a href="#use">功能介绍</a><a href="#get">下载安装</a><a href="#faq">常见问题</a><a href="#agent">给 Agent</a><a href="LICENSE.txt">MIT ↗</a></nav>
+<section class="section" id="use"><small>01　/　IN USE</small><h2>手留在键盘上。</h2><p>同事过来讲话，双击切换通透。谈话结束，再按两下回到降噪。你也可以暂停快捷键，继续使用菜单栏。</p><ol><li><small>01</small><h3>接上耳机</h3><p>佩戴支持降噪和通透的 AirPods，并在 Mac 声音设置中选为当前输出。</p></li><li><small>02</small><h3>连按两次</h3><p>按下并松开同一侧 Option 键两次。默认间隔 350 毫秒，也可以选择 250 或 500 毫秒。</p></li><li><small>03</small><h3>随时调整</h3><p>从菜单栏调整当前模式、启动项和语言。隐藏菜单图标后，可从 Spotlight 或访达再次打开设置。</p></li></ol><figure><a href="PodSwitch-settings-dark.png"><img src="PodSwitch-settings-dark.png" loading="lazy" alt="PodSwitch 的设备、降噪和双击间隔设置"></a><figcaption>PodSwitch 的设备、降噪和双击间隔设置　<a href="PodSwitch-settings-dark.png">查看原图 ↗</a></figcaption></figure></section>
+<section class="section split" id="get"><div><small>02　/　DOWNLOAD</small><h2>获取 PodSwitch</h2>
+<p>macOS 13+ · Apple Silicon / Intel<br>v1.1.0 · 正式发布 · 免费开源</p>
+<div class="buttons"><a href="https://github.com/zhouyeyu/PodSwitch/releases/tag/v1.1.0" class="primary">前往 GitHub 发行页 ↗</a></div><code class="file">PodSwitch-1.1.0-universal.zip</code></div>
+<div><p>下载通用 ZIP，解压后将 PodSwitch 拖入「应用程序」。如果正在升级，先退出旧版。校验文件和 ZIP 放在同一目录，再执行下方命令。</p><p class="warning">使用临时签名，未经 Apple 公证。切换功能依赖未公开的 Core Audio 属性，系统升级和耳机型号可能影响兼容性。</p>
+<div class="code"><div>校验下载包<button data-copy="#cmd">复制</button></div><pre id="cmd">shasum -a 256 -c PodSwitch-1.1.0-universal.zip.sha256</pre></div>
+<div class="refs"><a href="https://github.com/zhouyeyu/PodSwitch#readme">README ↗</a><a href="https://github.com/zhouyeyu/PodSwitch/blob/main/README.zh-Hans.md">中文说明 ↗</a><a href="https://github.com/zhouyeyu/PodSwitch/blob/main/docs/guide.md">使用指南 ↗</a></div></div></section>
+<section class="section split" id="faq"><div><small>03　/　FAQ</small><h2>常见问题</h2><a href="https://github.com/zhouyeyu/PodSwitch/issues">反馈问题 ↗</a></div><div><details><summary>如果耳机现在处于自适应模式呢？</summary><p>在自适应或关闭状态下，首次双击会切到降噪。每次切换都会先读取设备当前状态。</p></details><details><summary>需要辅助功能权限吗？</summary><p>项目通过修饰键状态和输入事件计数识别双击，不读取输入的文本。项目说明写明无需辅助功能或输入监控权限。</p></details><details><summary>切换失败时先检查什么？</summary><p>先确认 AirPods 是当前音频输出，再检查快捷键是否暂停，尝试把间隔调到 500 毫秒。部分设备不提供所需的属性。</p></details></div></section>
+<section class="section split" id="agent"><div><small>04　/　FOR AGENTS</small><h2>交给 Agent 先检查</h2><p lang="en">A native Mac menu bar app that reads the current AirPods listening mode and switches between Transparency and Noise Cancellation with a double tap of either Option key.</p></div>
+<div><p id="ask">判断我的 Mac 和耳机是否适合用 PodSwitch，解释通用安装包的校验方式、应用签名限制、默认输出设备与双击间隔。先给出操作步骤，不要替我改变设备设置。 参考 https://zhouyeyu.com/tools/podswitch/guide.md 和 https://github.com/zhouyeyu/PodSwitch 的项目文档，核对发行页 https://github.com/zhouyeyu/PodSwitch/releases/tag/v1.1.0 。只提供建议，先不要执行命令。</p><div class="refs"><button data-copy="#ask">复制提示词</button><a href="guide.md">Markdown ↗</a><a href="../projects.json">JSON ↗</a><a href="../llms.txt">llms.txt ↗</a></div></div></section>
+<section class="section"><small>更多开源工具　/　EXPLORE</small><nav class="more"><a class="jieju" href="../jieju/"><small>01　/　日语阅读</small><span>JieJu ↗</span></a><a class="ncm-dice" href="../ncm-dice/"><small>03　/　随机播放</small><span>NCM Dice ↗</span></a><a class="ntfs4mac" href="../ntfs4mac/"><small>04　/　磁盘读写</small><span>NTFS4Mac ↗</span></a></nav></section>
+</main><footer class="wrap"><a href="/">于昼夜　/　首页</a><a href="https://github.com/zhouyeyu">@zhouyeyu ↗</a></footer></body></html>

@@ -1,0 +1,182 @@
+# 解句 JieJu · 本地优先的 PDF 与 EPUB 日语阅读器
+
+A local-first PDF and EPUB reader for language learners. Read Japanese with furigana, explore sentence structure and save vocabulary in context.
+
+打开 PDF 或 EPUB，选中一句话，看假名、译文和句子结构。把生词连同原句存下来，复习时还能回到书里。
+
+- 项目页 / Homepage: https://zhouyeyu.com/tools/jieju/
+- GitHub: https://github.com/zhouyeyu/JieJu
+- 版本 / Release: [v0.0.1 · 开发预览](https://github.com/zhouyeyu/JieJu/releases/tag/v0.0.1)
+- 安装包 / Package: JieJu-0.0.1-macOS-arm64.dmg
+- 平台 / Platform: macOS 14+ · Apple Silicon
+- 许可 / License: [Apache-2.0](https://github.com/zhouyeyu/JieJu/blob/main/LICENSE)
+
+## 使用
+
+1. 读原文 — 打开含文字层的 PDF 或可重排的 EPUB。日文汉字可以加上假名，选中文本时不会连注音一起复制。
+2. 看句子 — 先读选区的译文，再展开结构和语法。选词、短语或整句，得到的解释也不同。
+3. 带走语境 — 收藏生词和当时的意思。温习时从卡片回到原文，再读一遍它出现的那一页。
+
+## 安装前检查
+
+Apple 芯片 Mac 可在发行页下载开发预览 DMG，并用同页的 .sha256 文件核对。源码构建需要 macOS 14 以上和 Xcode 16 以上。使用本地解析还要单独安装 Ollama 和模型。
+
+v0.0.1 只有临时签名，未经 Apple 公证。系统可能阻止打开，请保留系统安全保护。Windows 版需按开发指南自行构建。
+
+## 常见问题
+
+### 阅读时会上传整本书吗？
+
+默认连接本机 Ollama，解析只使用选区和有限上下文。主动改用远程 OpenAI 兼容服务时，这些文字会发送到你填写的服务地址。
+
+### 扫描版 PDF 和 Windows 能用吗？
+
+PDF 需要可选中的文字层。Windows 属于开发预览，EPUB 可以分页阅读，PDF 体验仍在完善。
+
+### 为什么打开了书却没有 AI 解释？
+
+安装包不附带 Ollama 或模型。先启动服务，安装模型，在解句设置中测试连接。项目提供的一个模型示例是 qwen2.5:1.5b-instruct。
+
+## 文档
+
+- [README](https://github.com/zhouyeyu/JieJu#readme)
+- [Windows 开发指南](https://github.com/zhouyeyu/JieJu/blob/main/Apps/Windows/README.md)
+- [构建指南](https://github.com/zhouyeyu/JieJu/blob/main/Docs/BUILDING.md)
+- [隐私说明](https://github.com/zhouyeyu/JieJu/blob/main/PRIVACY.md)
+
+
+# PodSwitch · 双击 Option 切换 AirPods 降噪与通透
+
+A native Mac menu bar app that reads the current AirPods listening mode and switches between Transparency and Noise Cancellation with a double tap of either Option key.
+
+在 Mac 上双击任意一侧的 Option 键，在 AirPods 通透和降噪之间切换。刚在耳机上换过模式，快捷键也跟得上。
+
+- 项目页 / Homepage: https://zhouyeyu.com/tools/podswitch/
+- GitHub: https://github.com/zhouyeyu/PodSwitch
+- 版本 / Release: [v1.1.0 · 正式发布](https://github.com/zhouyeyu/PodSwitch/releases/tag/v1.1.0)
+- 安装包 / Package: PodSwitch-1.1.0-universal.zip
+- 平台 / Platform: macOS 13+ · Universal
+- 许可 / License: [MIT](https://github.com/zhouyeyu/PodSwitch/blob/main/LICENSE)
+
+## 使用
+
+1. 接上耳机 — 佩戴支持降噪和通透的 AirPods，并在 Mac 声音设置中选为当前输出。
+2. 连按两次 — 按下并松开同一侧 Option 键两次。默认间隔 350 毫秒，也可以选择 250 或 500 毫秒。
+3. 随时调整 — 从菜单栏调整当前模式、启动项和语言。隐藏菜单图标后，可从 Spotlight 或访达再次打开设置。
+
+## 安装前检查
+
+下载通用 ZIP，解压后将 PodSwitch 拖入「应用程序」。如果正在升级，先退出旧版。校验文件和 ZIP 放在同一目录，再执行下方命令。
+
+使用临时签名，未经 Apple 公证。切换功能依赖未公开的 Core Audio 属性，系统升级和耳机型号可能影响兼容性。
+
+## 常见问题
+
+### 如果耳机现在处于自适应模式呢？
+
+在自适应或关闭状态下，首次双击会切到降噪。每次切换都会先读取设备当前状态。
+
+### 需要辅助功能权限吗？
+
+项目通过修饰键状态和输入事件计数识别双击，不读取输入的文本。项目说明写明无需辅助功能或输入监控权限。
+
+### 切换失败时先检查什么？
+
+先确认 AirPods 是当前音频输出，再检查快捷键是否暂停，尝试把间隔调到 500 毫秒。部分设备不提供所需的属性。
+
+## 文档
+
+- [README](https://github.com/zhouyeyu/PodSwitch#readme)
+- [中文说明](https://github.com/zhouyeyu/PodSwitch/blob/main/README.zh-Hans.md)
+- [使用指南](https://github.com/zhouyeyu/PodSwitch/blob/main/docs/guide.md)
+
+
+# 云音乐骰子 NCM Dice · Mac 版网易云音乐真随机与不连播
+
+A macOS launcher for NetEase Cloud Music. Draw a fresh random track at each skip, exclude immediate repeats or replay a sequence with a seed.
+
+给 Mac 版网易云音乐的播放模式按钮加两颗骰子。每次切歌重新抽取，也可以跳过当前曲目，或用同一个种子重现顺序。
+
+- 项目页 / Homepage: https://zhouyeyu.com/tools/ncm-dice/
+- GitHub: https://github.com/zhouyeyu/NCM-Dice
+- 版本 / Release: [v0.3.0 · 开发预览](https://github.com/zhouyeyu/NCM-Dice/releases/tag/v0.3.0)
+- 安装包 / Package: NCM-Dice-0.3.0-macOS-arm64.zip
+- 平台 / Platform: macOS 13+ · Apple Silicon
+- 许可 / License: [MIT](https://github.com/zhouyeyu/NCM-Dice/blob/main/LICENSE)
+
+## 使用
+
+1. 五点 · 真随机 — 每次点击下一首或曲目结束时，从整个队列等概率抽取。刚听完的曲目也有机会再次被选中。
+2. 两点 · 不连播 — 如果还有其他曲目，就把正在播放的那一首排除在本轮抽取之外。它仍有机会在之后的轮次出现。
+3. 种子 · 可重现 — 在设置或右键菜单中输入种子。重置种子时保持队列和模式相同。不连播模式还要从同一首开始。
+
+## 安装前检查
+
+官方客户端需安装在 /Applications/NeteaseMusic.app。使用 ⌘Q 完全退出播放器，通过云音乐骰子启动。打开原客户端即可恢复原本的播放行为。预编译版仅面向 Apple 芯片。
+
+通过启动器运行时会开启本机 Chromium 调试端口，其他本机进程可能访问已登录的播放器。请只在可信的 Mac 上使用，完全退出播放器可关闭端口。预览包未经 Apple 公证。
+
+## 常见问题
+
+### 怎么切换两种模式？
+
+在原生播放栏里找到「上一首」左侧的播放模式按钮。左键切换，右键直接选择。
+
+### 网页演示会播放我的歌吗？
+
+不会。这里使用五个虚构曲名在浏览器本地演示抽取规则，不连接账号或播放音频。网页种子只用于重现本页的队列。
+
+### 支持哪个版本的网易云音乐？
+
+项目在 Apple 芯片 Mac 上以网易云音乐 3.1.15 验证了设置导航，选歌逻辑使用模拟队列测试。客户端改版可能影响兼容性。
+
+## 文档
+
+- [README](https://github.com/zhouyeyu/NCM-Dice#readme)
+- [安全说明](https://github.com/zhouyeyu/NCM-Dice/blob/main/SECURITY.md)
+- [开发与测试](https://github.com/zhouyeyu/NCM-Dice/blob/main/Docs/Development.md)
+
+
+# NTFS4Mac · Mac 上的 NTFS 硬盘读写挂载工具
+
+A macOS utility and command-line tool for detecting NTFS volumes and remounting them read-write with fuse-t and ntfs-3g.
+
+在 Mac 上查看已连接的 NTFS 宗卷，确认目标后重新挂载为可读写，再从访达打开。也提供命令行工具。
+
+- 项目页 / Homepage: https://zhouyeyu.com/tools/ntfs4mac/
+- GitHub: https://github.com/zhouyeyu/NTFS4Mac
+- 版本 / Release: [v1.0.0 · 正式发布](https://github.com/zhouyeyu/NTFS4Mac/releases/tag/v1.0.0)
+- 安装包 / Package: NTFS4Mac-1.0.0.dmg
+- 平台 / Platform: macOS 14+ · fuse-t
+- 许可 / License: [MIT](https://github.com/zhouyeyu/NTFS4Mac/blob/main/LICENSE)
+
+## 使用
+
+1. 确认依赖 — 按项目说明准备 fuse-t 与 ntfs-3g。先核对 macOS 版本、组件来源和需要的权限。
+2. 查看宗卷 — 接入移动硬盘，对照卷名、容量与设备标识，确认是要操作的 NTFS 宗卷。先备份重要内容。
+3. 切换读写 — 关闭正在使用磁盘文件的程序，确认后再切换读写。完成后在访达中安全推出设备。
+
+## 安装前检查
+
+从发行页获取 DMG。按仓库文档准备依赖，将应用拖入「应用程序」。命令行工具另按 README 安装，下面两条命令只查询设备和挂载状态。
+
+项目标明测试环境为 macOS 26，部分较早版本未经完整测试。读写操作会影响真实数据。若磁盘异常、加密或休眠状态未解除，先停止写入并检查磁盘。
+
+## 常见问题
+
+### 只下载 DMG 可以直接读写吗？
+
+还需要 fuse-t 和 ntfs-3g。请按仓库说明核对组件和授权，确认你的系统支持后再挂载。
+
+### 页面上的按钮能控制本机硬盘吗？
+
+不能。交互预览使用虚构设备演示状态变化，不读取本机文件，不会挂载或修改磁盘。
+
+### 如何判断当前是否可写？
+
+在应用里查看选中的卷是否标记为 RW，也可以用 ntfs-cli status 查看挂载状态。若仍为只读，不要强制写入。
+
+## 文档
+
+- [README](https://github.com/zhouyeyu/NTFS4Mac#readme)
+- [中文说明](https://github.com/zhouyeyu/NTFS4Mac/blob/main/README_CN.md)
