@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雲音樂骰子 NCM Dice · Mac 版網易雲音樂真隨機與不連播 | 于昼夜</title><meta name="description" content="給 Mac 版網易雲音樂加兩種隨機模式。讓每首歌都有機會再次出現，或者跳過剛聽完的那首。喜歡這次的順序？用同一個種子再來一遍。">
+<link rel="canonical" href="https://zhouyeyu.com/tools/ncm-dice/zh-hant.html"><link rel="alternate" hreflang="zh-Hans" href="https://zhouyeyu.com/tools/ncm-dice/"><link rel="alternate" hreflang="zh-Hant" href="https://zhouyeyu.com/tools/ncm-dice/zh-hant.html"><link rel="alternate" hreflang="en" href="https://zhouyeyu.com/tools/ncm-dice/en.html"><link rel="alternate" hreflang="ja" href="https://zhouyeyu.com/tools/ncm-dice/ja.html"><link rel="alternate" hreflang="x-default" href="https://zhouyeyu.com/tools/ncm-dice/">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://zhouyeyu.com/tools/ncm-dice/zh-hant.html"><meta property="og:title" content="雲音樂骰子 NCM Dice · Mac 版網易雲音樂真隨機與不連播"><meta property="og:description" content="給 Mac 版網易雲音樂加兩種隨機模式。讓每首歌都有機會再次出現，或者跳過剛聽完的那首。喜歡這次的順序？用同一個種子再來一遍。"><meta property="og:image" content="https://zhouyeyu.com/tools/ncm-dice/zh-hant-cover.png" >
+<meta name="theme-color" content="#14110f"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/sun.svg"><link rel="alternate" type="text/markdown" href="zh-hant-guide.md">
+<link rel="alternate" type="application/json" href="../projects.json" title="Open tools">
+<link rel="stylesheet" href="../assets/site.css?v=2"><script type="application/json" id="strings">{"demo": ["點擲骰子試兩種模式。五首示例曲目，不播放音訊。", "示例歌單", "第 # 次抽取", "擲骰子", "真隨機", "不連播", "種子", "從頭演示", "月亮郵局", "潮汐以北", "夜班輪渡", "夏日殘響", "末班車", "夜航"], "copied": "已複製 ✓", "selected": "已選中，請手動複製"}</script><script defer src="../assets/demo.js?v=2"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://zhouyeyu.com/tools/ncm-dice/#app",
+      "name": "NCM Dice",
+      "url": "https://zhouyeyu.com/tools/ncm-dice/zh-hant.html",
+      "description": "給 Mac 版網易雲音樂加兩種隨機模式。讓每首歌都有機會再次出現，或者跳過剛聽完的那首。喜歡這次的順序？用同一個種子再來一遍。",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "author": {
+        "@type": "Person",
+        "name": "于昼夜",
+        "url": "https://zhouyeyu.com/",
+        "sameAs": "https://github.com/zhouyeyu"
+      },
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "macOS 13+ · Apple Silicon",
+      "softwareVersion": "0.3.0",
+      "releaseNotes": "https://github.com/zhouyeyu/NCM-Dice/releases/tag/v0.3.0",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://github.com/zhouyeyu/NCM-Dice/releases/tag/v0.3.0"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "NCM Dice",
+      "url": "https://zhouyeyu.com/tools/ncm-dice/zh-hant.html",
+      "description": "給 Mac 版網易雲音樂加兩種隨機模式。讓每首歌都有機會再次出現，或者跳過剛聽完的那首。喜歡這次的順序？用同一個種子再來一遍。",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "author": {
+        "@type": "Person",
+        "name": "于昼夜",
+        "url": "https://zhouyeyu.com/",
+        "sameAs": "https://github.com/zhouyeyu"
+      },
+      "codeRepository": "https://github.com/zhouyeyu/NCM-Dice",
+      "programmingLanguage": [
+        "JavaScript",
+        "Shell"
+      ],
+      "targetProduct": {
+        "@id": "https://zhouyeyu.com/tools/ncm-dice/#app"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "zh-Hant",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "怎麼切換兩種模式？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在原生播放欄裡找到「上一首」左側的播放模式按鈕。左鍵切換，右鍵直接選擇。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "網頁演示會播放我的歌嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不會。這裡使用五個虛構曲名在瀏覽器本地演示抽取規則，不連線賬號或播放音訊。網頁種子只用於重現本頁的佇列。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支援哪個版本的網易雲音樂？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "專案在 Apple 晶片 Mac 上以網易雲音樂 3.1.15 驗證了設定導航，選歌邏輯使用模擬佇列測試。客戶端改版可能影響相容性。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "于昼夜",
+          "item": "https://zhouyeyu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "NCM Dice",
+          "item": "https://zhouyeyu.com/tools/ncm-dice/zh-hant.html"
+        }
+      ]
+    }
+  ]
+}</script></head>
+<body class="ncm-dice" id="top">
+<header><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r=".7"/><circle cx="8" cy="16" r=".7"/><circle cx="12" cy="12" r=".7"/><circle cx="16" cy="8" r=".7"/><circle cx="16" cy="16" r=".7"/></svg>雲音樂骰子 NCM Dice</a>
+<nav><a href="#use">用法</a><a href="#get">下載</a><a href="#faq">常見問題</a><a href="#agent">給 Agent</a><a href="#more">其他工具</a></nav><a class="source" href="https://github.com/zhouyeyu/NCM-Dice">GitHub ↗</a>
+<details class="lang"><summary aria-label="語言"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>繁體中文</span>⌄</summary><div><a href="./" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="./zh-hant.html" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a><a href="./en.html" lang="en" hreflang="en">English</a><a href="./ja.html" lang="ja" hreflang="ja">日本語</a></div></details>
+<details class="menu"><summary aria-label="頁面導航"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><div><a href="#use">用法</a><a href="#get">下載</a><a href="#faq">常見問題</a><a href="#agent">給 Agent</a><a href="#more">其他工具</a></div></details></div></header>
+<main><div class="wrap">
+<section class="hero"><div class="intro"><small>開源 · <a href="LICENSE.txt">MIT</a></small>
+<h1>下一首歌， <em>現在才決定。</em></h1><p>給 Mac 版網易雲音樂加兩種隨機模式。讓每首歌都有機會再次出現，或者跳過剛聽完的那首。喜歡這次的順序？用同一個種子再來一遍。</p>
+<div class="buttons"><a class="primary" href="#get"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>取得 Mac 版</a><a href="https://github.com/zhouyeyu/NCM-Dice">檢視原始碼 ↗</a></div></div>
+<figure class="stage"><div class="dice"><div class="vinyl"><div class="record"></div><div class="sleeve"><i>夜航</i><small>NOCTURNE 05</small></div></div>
+ <div class="play"><div aria-live="polite"><small id="track">01 / 05　·　示例歌單</small><strong>月亮郵局</strong></div>
+ <button id="skip">擲骰子 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7zM18 5v14"/></svg></button></div>
+ <div class="switch"><button aria-pressed="true">⚄　真隨機</button><button aria-pressed="false">⚁　不連播</button></div>
+ <form><label>種子 <input value="42" maxlength="12" required aria-label="種子"></label><button>從頭演示 ↺</button></form></div><figcaption>點擲骰子試兩種模式。五首示例曲目，不播放音訊。</figcaption></figure></section>
+<dl><div><dt>v0.3.0</dt><dd>開發預覽</dd></div><div><dt>macOS 13+</dt><dd>最低系統</dd></div><div><dt>2</dt><dd>隨機模式</dd></div><div><dt>Apple Silicon</dt><dd>預編譯版本</dd></div></dl></div>
+<section id="use"><div class="wrap">
+<small>如何使用　/　NCM Dice</small><h2>一張歌單，兩種隨機。</h2><p class="lede">真隨機允許同一首歌連續出現。不連播會從剩餘歌曲中選擇。想復現一次抽取順序，可以留下當時使用的種子。</p>
+<div class="feature"><ol><li><span>01</span><h3>五點 · 真隨機</h3><p>每次點選下一首或曲目結束時，從整個佇列等機率抽取。剛聽完的曲目也有機會再次被選中。</p></li><li><span>02</span><h3>兩點 · 不連播</h3><p>如果還有其他曲目，就把正在播放的那一首排除在本輪抽取之外。它仍有機會在之後的輪次出現。</p></li><li><span>03</span><h3>種子 · 可重現</h3><p>在設定或右鍵選單中輸入種子。重置種子時保持佇列和模式相同。不連播模式還要從同一首開始。</p></li></ol><figure><a class="screen" href="NCM-Dice-Controls.png"><img loading="lazy" src="NCM-Dice-Controls.png" alt="雲音樂骰子在網易雲音樂設定頁和播放選單中的模式選項"></a><figcaption>雲音樂骰子在網易雲音樂設定頁和播放選單中的模式選項　<a href="NCM-Dice-Controls.png">檢視原圖 ↗</a></figcaption></figure></div></div></section>
+<section id="get"><div class="wrap split"><div><small>下載安裝 · v0.3.0</small><h2>NCM Dice</h2><p>官方客戶端需安裝在 /Applications/NeteaseMusic.app。使用 ⌘Q 完全退出播放器，透過雲音樂骰子啟動。開啟原客戶端即可恢復原本的播放行為。預編譯版僅面向 Apple 晶片。</p>
+<div class="buttons"><a href="https://github.com/zhouyeyu/NCM-Dice/releases/tag/v0.3.0" class="primary">檢視 GitHub 發行版 ↗</a></div><code class="file">NCM-Dice-0.3.0-macOS-arm64.zip</code></div>
+<div><p class="warning"><b>安裝前須知</b>透過啟動器執行時會開啟本機 Chromium 除錯埠，其他本機程序可能訪問已登入的播放器。請只在可信的 Mac 上使用，完全退出播放器可關閉埠。預覽包未經 Apple 公證。</p>
+<div class="code"><div><span>● ● ●</span><button data-copy="#cmd">複製</button></div><pre><i># 取得預覽版原始碼，安裝前先檢查 install.sh</i>
+<code id="cmd">git clone --branch v0.3.0 --depth 1 https://github.com/zhouyeyu/NCM-Dice.git
+cd NCM-Dice</code></pre></div>
+<div class="refs"><a href="https://github.com/zhouyeyu/NCM-Dice#readme">README ↗</a><a href="https://github.com/zhouyeyu/NCM-Dice/blob/main/SECURITY.md">安全說明 ↗</a><a href="https://github.com/zhouyeyu/NCM-Dice/blob/main/Docs/Development.md">開發與測試 ↗</a></div></div></div></section>
+<section id="faq"><div class="wrap split"><div><small>FAQ</small><h2>常見問題</h2><a href="https://github.com/zhouyeyu/NCM-Dice/issues">報告問題 ↗</a></div><div><details><summary>怎麼切換兩種模式？</summary><p>在原生播放欄裡找到「上一首」左側的播放模式按鈕。左鍵切換，右鍵直接選擇。</p></details><details><summary>網頁演示會播放我的歌嗎？</summary><p>不會。這裡使用五個虛構曲名在瀏覽器本地演示抽取規則，不連線賬號或播放音訊。網頁種子只用於重現本頁的佇列。</p></details><details><summary>支援哪個版本的網易雲音樂？</summary><p>專案在 Apple 晶片 Mac 上以網易雲音樂 3.1.15 驗證了設定導航，選歌邏輯使用模擬佇列測試。客戶端改版可能影響相容性。</p></details></div></div></section>
+<section id="agent"><div class="wrap split"><div><small>給 Agent　/　NCM Dice</small><h2>先讓 Agent 檢查</h2><p>核對系統、安裝包和權限。複製下面的請求，讓助手只給建議。</p><div class="refs"><a href="zh-hant-guide.md">Markdown ↗</a><a href="../projects.json">JSON ↗</a><a href="../llms.txt">llms.txt ↗</a></div></div>
+<div class="prompt"><p id="ask">請先說明 NCM Dice 的兩種模式和復現條件，核對我的播放器版本與 Mac 晶片。閱讀安全說明並解釋本機除錯埠的影響、退出和恢復方式。只做安裝前檢查，不啟動播放器。
+
+專案說明 → https://zhouyeyu.com/tools/ncm-dice/zh-hant.html
+GitHub → https://github.com/zhouyeyu/NCM-Dice
+下載 → https://github.com/zhouyeyu/NCM-Dice/releases/tag/v0.3.0</p><button data-copy="#ask">複製提示詞</button></div></div></section>
+</main><footer id="more"><div class="wrap"><a href="/">于昼夜 ↗</a><span>更多開源工具</span><a href="../jieju/zh-hant.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5Q7 3 12 6Q17 3 22 5V20Q17 18 12 21Q7 18 2 20Z M12 6V21M5 9l4 1m-4 3 4 1"/></svg> JieJu</a><a href="../podswitch/zh-hant.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11v3m4-8v12m4-16v20m4-16v12m4-9v6m4-4v2"/></svg> PodSwitch</a><a href="../ntfs4mac/zh-hant.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14L5 4h14l3 10v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Zm0 0h20M6 17h1m3 0h1"/></svg> NTFS4Mac</a></div></footer></body></html>

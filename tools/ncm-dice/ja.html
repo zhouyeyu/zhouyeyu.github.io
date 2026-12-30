@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NCM Dice · Mac 版 NetEase Cloud Music のシャッフル再生 | 于昼夜</title><meta name="description" content="Mac 版 NetEase Cloud Music に二つのシャッフルモードを追加。全曲から選ぶか、今の一曲を除いて選ぶか。シードを使うと、同じ曲順をもう一度楽しめます。">
+<link rel="canonical" href="https://zhouyeyu.com/tools/ncm-dice/ja.html"><link rel="alternate" hreflang="zh-Hans" href="https://zhouyeyu.com/tools/ncm-dice/"><link rel="alternate" hreflang="zh-Hant" href="https://zhouyeyu.com/tools/ncm-dice/zh-hant.html"><link rel="alternate" hreflang="en" href="https://zhouyeyu.com/tools/ncm-dice/en.html"><link rel="alternate" hreflang="ja" href="https://zhouyeyu.com/tools/ncm-dice/ja.html"><link rel="alternate" hreflang="x-default" href="https://zhouyeyu.com/tools/ncm-dice/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://zhouyeyu.com/tools/ncm-dice/ja.html"><meta property="og:title" content="NCM Dice · Mac 版 NetEase Cloud Music のシャッフル再生"><meta property="og:description" content="Mac 版 NetEase Cloud Music に二つのシャッフルモードを追加。全曲から選ぶか、今の一曲を除いて選ぶか。シードを使うと、同じ曲順をもう一度楽しめます。"><meta property="og:image" content="https://zhouyeyu.com/tools/ncm-dice/ja-cover.png" >
+<meta name="theme-color" content="#14110f"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/sun.svg"><link rel="alternate" type="text/markdown" href="ja-guide.md">
+<link rel="alternate" type="application/json" href="../projects.json" title="Open tools">
+<link rel="stylesheet" href="../assets/site.css?v=2"><script type="application/json" id="strings">{"demo": ["架空の 5 曲で抽選を試せます。音声は流れません。", "サンプル", "# 回目", "振る", "ランダム", "連続なし", "シード", "最初から", "月の郵便局", "潮の北", "夜の渡し船", "夏の余韻", "最終バス", "夜航"], "copied": "コピーしました ✓", "selected": "選択済み。手動でコピーしてください。"}</script><script defer src="../assets/demo.js?v=2"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://zhouyeyu.com/tools/ncm-dice/#app",
+      "name": "NCM Dice",
+      "url": "https://zhouyeyu.com/tools/ncm-dice/ja.html",
+      "description": "Mac 版 NetEase Cloud Music に二つのシャッフルモードを追加。全曲から選ぶか、今の一曲を除いて選ぶか。シードを使うと、同じ曲順をもう一度楽しめます。",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "author": {
+        "@type": "Person",
+        "name": "于昼夜",
+        "url": "https://zhouyeyu.com/",
+        "sameAs": "https://github.com/zhouyeyu"
+      },
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "macOS 13+ · Apple Silicon",
+      "softwareVersion": "0.3.0",
+      "releaseNotes": "https://github.com/zhouyeyu/NCM-Dice/releases/tag/v0.3.0",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://github.com/zhouyeyu/NCM-Dice/releases/tag/v0.3.0"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "NCM Dice",
+      "url": "https://zhouyeyu.com/tools/ncm-dice/ja.html",
+      "description": "Mac 版 NetEase Cloud Music に二つのシャッフルモードを追加。全曲から選ぶか、今の一曲を除いて選ぶか。シードを使うと、同じ曲順をもう一度楽しめます。",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "author": {
+        "@type": "Person",
+        "name": "于昼夜",
+        "url": "https://zhouyeyu.com/",
+        "sameAs": "https://github.com/zhouyeyu"
+      },
+      "codeRepository": "https://github.com/zhouyeyu/NCM-Dice",
+      "programmingLanguage": [
+        "JavaScript",
+        "Shell"
+      ],
+      "targetProduct": {
+        "@id": "https://zhouyeyu.com/tools/ncm-dice/#app"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "ja",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "モードの切り替え方は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "再生バーの「前の曲」の左にあるボタンを押します。右クリックで直接選ぶこともできます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "このページで音楽が流れますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "架空の曲名を使うデモです。音声は流れず、アカウントにも接続しません。シードで再現できるのはこのページの曲順です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "確認済みのバージョンは？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apple シリコンの Mac でバージョン 3.1.15 の設定画面を確認し、選曲は模擬リストでテストしています。仕様変更の影響を受ける場合があります。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "于昼夜",
+          "item": "https://zhouyeyu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "NCM Dice",
+          "item": "https://zhouyeyu.com/tools/ncm-dice/ja.html"
+        }
+      ]
+    }
+  ]
+}</script></head>
+<body class="ncm-dice" id="top">
+<header><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r=".7"/><circle cx="8" cy="16" r=".7"/><circle cx="12" cy="12" r=".7"/><circle cx="16" cy="8" r=".7"/><circle cx="16" cy="16" r=".7"/></svg>NCM Dice</a>
+<nav><a href="#use">使い方</a><a href="#get">ダウンロード</a><a href="#faq">よくある質問</a><a href="#agent">エージェント</a><a href="#more">他のツール</a></nav><a class="source" href="https://github.com/zhouyeyu/NCM-Dice">GitHub ↗</a>
+<details class="lang"><summary aria-label="言語"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>日本語</span>⌄</summary><div><a href="./" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="./zh-hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="./en.html" lang="en" hreflang="en">English</a><a href="./ja.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></div></details>
+<details class="menu"><summary aria-label="ページ内メニュー"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><div><a href="#use">使い方</a><a href="#get">ダウンロード</a><a href="#faq">よくある質問</a><a href="#agent">エージェント</a><a href="#more">他のツール</a></div></details></div></header>
+<main><div class="wrap">
+<section class="hero"><div class="intro"><small>オープンソース · <a href="LICENSE.txt">MIT</a></small>
+<h1>次の一曲は、 <em>その場で抽選。</em></h1><p>Mac 版 NetEase Cloud Music に二つのシャッフルモードを追加。全曲から選ぶか、今の一曲を除いて選ぶか。シードを使うと、同じ曲順をもう一度楽しめます。</p>
+<div class="buttons"><a class="primary" href="#get"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Mac 版を入手</a><a href="https://github.com/zhouyeyu/NCM-Dice">ソースを見る ↗</a></div></div>
+<figure class="stage"><div class="dice"><div class="vinyl"><div class="record"></div><div class="sleeve"><i>夜航</i><small>NOCTURNE 05</small></div></div>
+ <div class="play"><div aria-live="polite"><small id="track">01 / 05　·　サンプル</small><strong>月の郵便局</strong></div>
+ <button id="skip">振る <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7zM18 5v14"/></svg></button></div>
+ <div class="switch"><button aria-pressed="true">⚄　ランダム</button><button aria-pressed="false">⚁　連続なし</button></div>
+ <form><label>シード <input value="42" maxlength="12" required aria-label="シード"></label><button>最初から ↺</button></form></div><figcaption>架空の 5 曲で抽選を試せます。音声は流れません。</figcaption></figure></section>
+<dl><div><dt>v0.3.0</dt><dd>プレビュー版</dd></div><div><dt>macOS 13+</dt><dd>対応 OS</dd></div><div><dt>2</dt><dd>抽選モード</dd></div><div><dt>Apple シリコン</dt><dd>配布版</dd></div></dl></div>
+<section id="use"><div class="wrap">
+<small>使い方　/　NCM Dice</small><h2>一つのリスト、二つの抽選方法</h2><p class="lede">全曲からの抽選では同じ曲が続くこともあります。連続再生を避けたいときは、今の曲を次の抽選から外せます。</p>
+<div class="feature"><ol><li><span>01</span><h3>五つの目・ランダム</h3><p>次の曲を押したときや曲が終わったとき、直前の曲も含めた全曲から等確率で抽選します。</p></li><li><span>02</span><h3>二つの目・連続なし</h3><p>複数曲あるときは再生中の曲だけを候補から外します。その後の抽選ではまた選ばれることがあります。</p></li><li><span>03</span><h3>シードで再現</h3><p>設定または右クリックでシードを入力します。同じリストとモードを使い、連続なしの場合は同じ曲から開始します。</p></li></ol><figure><a class="screen" href="NCM-Dice-Controls.png"><img loading="lazy" src="NCM-Dice-Controls.png" alt="設定と再生メニューのモード選択"></a><figcaption>設定と再生メニューのモード選択　<a href="NCM-Dice-Controls.png">原寸で表示 ↗</a></figcaption></figure></div></div></section>
+<section id="get"><div class="wrap split"><div><small>ダウンロード · v0.3.0</small><h2>NCM Dice</h2><p>公式プレーヤーを /Applications/NeteaseMusic.app に置き、⌘Q で完全に終了してから NCM Dice で起動します。元の動作に戻すには公式アプリを直接起動します。配布版は Apple シリコン向けです。</p>
+<div class="buttons"><a href="https://github.com/zhouyeyu/NCM-Dice/releases/tag/v0.3.0" class="primary">GitHub で配布版を見る ↗</a></div><code class="file">NCM-Dice-0.3.0-macOS-arm64.zip</code></div>
+<div><p class="warning"><b>インストールの前に</b>起動中はローカルの Chromium デバッグポートが開くため、他のプロセスがログイン中のプレーヤーにアクセスできる場合があります。信頼できる Mac だけで使い、終了時はプレーヤーを完全に閉じてください。Apple の公証は受けていません。</p>
+<div class="code"><div><span>● ● ●</span><button data-copy="#cmd">コピー</button></div><pre><i># ソースを取得し、先に install.sh を確認</i>
+<code id="cmd">git clone --branch v0.3.0 --depth 1 https://github.com/zhouyeyu/NCM-Dice.git
+cd NCM-Dice</code></pre></div>
+<div class="refs"><a href="https://github.com/zhouyeyu/NCM-Dice#readme">README ↗</a><a href="https://github.com/zhouyeyu/NCM-Dice/blob/main/SECURITY.md">安全上の注意 ↗</a><a href="https://github.com/zhouyeyu/NCM-Dice/blob/main/Docs/Development.md">開発とテスト ↗</a></div></div></div></section>
+<section id="faq"><div class="wrap split"><div><small>FAQ</small><h2>よくある質問</h2><a href="https://github.com/zhouyeyu/NCM-Dice/issues">問題を報告 ↗</a></div><div><details><summary>モードの切り替え方は？</summary><p>再生バーの「前の曲」の左にあるボタンを押します。右クリックで直接選ぶこともできます。</p></details><details><summary>このページで音楽が流れますか？</summary><p>架空の曲名を使うデモです。音声は流れず、アカウントにも接続しません。シードで再現できるのはこのページの曲順です。</p></details><details><summary>確認済みのバージョンは？</summary><p>Apple シリコンの Mac でバージョン 3.1.15 の設定画面を確認し、選曲は模擬リストでテストしています。仕様変更の影響を受ける場合があります。</p></details></div></div></section>
+<section id="agent"><div class="wrap split"><div><small>エージェント　/　NCM Dice</small><h2>エージェントに確認を依頼</h2><p>環境や配布ファイル、必要な権限を確認するための依頼文です。変更は行いません。</p><div class="refs"><a href="ja-guide.md">Markdown ↗</a><a href="../projects.json">JSON ↗</a><a href="../llms.txt">llms.txt ↗</a></div></div>
+<div class="prompt"><p id="ask">Mac のチップとプレーヤーのバージョンを確認し、両モードの違いと再現条件を説明してください。デバッグポートの影響、閉じ方、通常再生に戻す手順を確認し、アプリは起動しないでください。
+
+ドキュメント → https://zhouyeyu.com/tools/ncm-dice/ja.html
+GitHub → https://github.com/zhouyeyu/NCM-Dice
+ダウンロード → https://github.com/zhouyeyu/NCM-Dice/releases/tag/v0.3.0</p><button data-copy="#ask">依頼文をコピー</button></div></div></section>
+</main><footer id="more"><div class="wrap"><a href="/">于昼夜 ↗</a><span>他のオープンソースツール</span><a href="../jieju/ja.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5Q7 3 12 6Q17 3 22 5V20Q17 18 12 21Q7 18 2 20Z M12 6V21M5 9l4 1m-4 3 4 1"/></svg> JieJu</a><a href="../podswitch/ja.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11v3m4-8v12m4-16v20m4-16v12m4-9v6m4-4v2"/></svg> PodSwitch</a><a href="../ntfs4mac/ja.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14L5 4h14l3 10v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Zm0 0h20M6 17h1m3 0h1"/></svg> NTFS4Mac</a></div></footer></body></html>

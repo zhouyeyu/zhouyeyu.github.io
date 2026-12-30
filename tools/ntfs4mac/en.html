@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NTFS4Mac · Mount NTFS drives for writing on macOS | 于昼夜</title><meta name="description" content="Find a connected drive in NTFS4Mac. Check the volume name and capacity, then remount it for writing. Open the result in Finder or work from the command line.">
+<link rel="canonical" href="https://zhouyeyu.com/tools/ntfs4mac/en.html"><link rel="alternate" hreflang="zh-Hans" href="https://zhouyeyu.com/tools/ntfs4mac/"><link rel="alternate" hreflang="zh-Hant" href="https://zhouyeyu.com/tools/ntfs4mac/zh-hant.html"><link rel="alternate" hreflang="en" href="https://zhouyeyu.com/tools/ntfs4mac/en.html"><link rel="alternate" hreflang="ja" href="https://zhouyeyu.com/tools/ntfs4mac/ja.html"><link rel="alternate" hreflang="x-default" href="https://zhouyeyu.com/tools/ntfs4mac/">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://zhouyeyu.com/tools/ntfs4mac/en.html"><meta property="og:title" content="NTFS4Mac · Mount NTFS drives for writing on macOS"><meta property="og:description" content="Find a connected drive in NTFS4Mac. Check the volume name and capacity, then remount it for writing. Open the result in Finder or work from the command line."><meta property="og:image" content="https://zhouyeyu.com/tools/ntfs4mac/en-cover.png" >
+<meta name="theme-color" content="#14110f"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/sun.svg"><link rel="alternate" type="text/markdown" href="en-guide.md">
+<link rel="alternate" type="application/json" href="../projects.json" title="Open tools">
+<link rel="stylesheet" href="../assets/site.css?v=2"><script type="application/json" id="strings">{"demo": ["Toggle the sample volume. This demo has no access to your Mac.", "External drive", "Read only", "Writable", "318 GB used", "512 GB total", "Simulate write access", "Back to read only"], "copied": "Copied ✓", "selected": "Selected. Copy manually."}</script><script defer src="../assets/demo.js?v=2"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://zhouyeyu.com/tools/ntfs4mac/#app",
+      "name": "NTFS4Mac",
+      "url": "https://zhouyeyu.com/tools/ntfs4mac/en.html",
+      "description": "Find a connected drive in NTFS4Mac. Check the volume name and capacity, then remount it for writing. Open the result in Finder or work from the command line.",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "author": {
+        "@type": "Person",
+        "name": "于昼夜",
+        "url": "https://zhouyeyu.com/",
+        "sameAs": "https://github.com/zhouyeyu"
+      },
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 14+ · fuse-t",
+      "softwareVersion": "1.0.0",
+      "releaseNotes": "https://github.com/zhouyeyu/NTFS4Mac/releases/tag/v1.0.0",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://github.com/zhouyeyu/NTFS4Mac/releases/tag/v1.0.0"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "NTFS4Mac",
+      "url": "https://zhouyeyu.com/tools/ntfs4mac/en.html",
+      "description": "Find a connected drive in NTFS4Mac. Check the volume name and capacity, then remount it for writing. Open the result in Finder or work from the command line.",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "author": {
+        "@type": "Person",
+        "name": "于昼夜",
+        "url": "https://zhouyeyu.com/",
+        "sameAs": "https://github.com/zhouyeyu"
+      },
+      "codeRepository": "https://github.com/zhouyeyu/NTFS4Mac",
+      "programmingLanguage": [
+        "SwiftUI",
+        "Shell"
+      ],
+      "targetProduct": {
+        "@id": "https://zhouyeyu.com/tools/ntfs4mac/#app"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the DMG enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You also need fuse-t and ntfs-3g. Check their requirements and permissions before mounting."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can this demo change my drive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It displays an imaginary volume and has no access to your files or disks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I tell if a drive is writable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Look for RW beside your volume or run ntfs-cli status. If it is still read-only, avoid forcing a write."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "于昼夜",
+          "item": "https://zhouyeyu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "NTFS4Mac",
+          "item": "https://zhouyeyu.com/tools/ntfs4mac/en.html"
+        }
+      ]
+    }
+  ]
+}</script></head>
+<body class="ntfs4mac" id="top">
+<header><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14L5 4h14l3 10v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Zm0 0h20M6 17h1m3 0h1"/></svg>NTFS4Mac</a>
+<nav><a href="#use">How it works</a><a href="#get">Download</a><a href="#faq">FAQ</a><a href="#agent">For agents</a><a href="#more">More tools</a></nav><a class="source" href="https://github.com/zhouyeyu/NTFS4Mac">GitHub ↗</a>
+<details class="lang"><summary aria-label="Language"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>English</span>⌄</summary><div><a href="./" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="./zh-hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="./en.html" lang="en" hreflang="en" aria-current="page">English</a><a href="./ja.html" lang="ja" hreflang="ja">日本語</a></div></details>
+<details class="menu"><summary aria-label="Page navigation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><div><a href="#use">How it works</a><a href="#get">Download</a><a href="#faq">FAQ</a><a href="#agent">For agents</a><a href="#more">More tools</a></div></details></div></header>
+<main><div class="wrap">
+<section class="hero"><div class="intro"><small>Open source · <a href="LICENSE.txt">MIT</a></small>
+<h1>Read and write <em>NTFS on Mac.</em></h1><p>Find a connected drive in NTFS4Mac. Check the volume name and capacity, then remount it for writing. Open the result in Finder or work from the command line.</p>
+<div class="buttons"><a class="primary" href="#get"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Get the Mac app</a><a href="https://github.com/zhouyeyu/NTFS4Mac">View source ↗</a></div></div>
+<figure class="stage"><div class="drive"><div class="disk" aria-hidden="true"><span>NTFS</span></div>
+ <div class="driveinfo"><div><small>External drive</small><strong>Archive</strong></div><b aria-live="polite">Read only · RO</b></div>
+ <div class="volume"></div><div class="sizes"><span>318 GB used</span><span>512 GB total</span></div>
+ <button id="mount">Simulate write access</button></div><figcaption>Toggle the sample volume. This demo has no access to your Mac.</figcaption></figure></section>
+<dl><div><dt>v1.0.0</dt><dd>Stable release</dd></div><div><dt>macOS 14+</dt><dd>Requires</dd></div><div><dt>NTFS</dt><dd>Disk format</dd></div><div><dt>GUI + CLI</dt><dd>Interfaces</dd></div></dl></div>
+<section id="use"><div class="wrap">
+<small>How it works　/　NTFS4Mac</small><h2>Identify the drive before writing</h2><p class="lede">Check the device, space and mount status together. NTFS4Mac uses fuse-t and ntfs-3g for write access.</p>
+<div class="feature"><ol><li><span>01</span><h3>Check dependencies</h3><p>Review system support, component sources and required permissions for fuse-t and ntfs-3g.</p></li><li><span>02</span><h3>Identify the volume</h3><p>Match the volume name, size and device identifier. Back up important data first.</p></li><li><span>03</span><h3>Remount for writing</h3><p>Close apps using the drive. Confirm the target before changing access, then safely eject in Finder when done.</p></li></ol><figure><a class="screen" href="NTFS4Mac-NTFS.png"><img loading="lazy" src="NTFS4Mac-NTFS.png" alt="NTFS4Mac showing NTFS volumes and their mount status"></a><figcaption>NTFS4Mac showing NTFS volumes and their mount status　<a href="NTFS4Mac-NTFS.png">Full image ↗</a></figcaption></figure></div></div></section>
+<section id="get"><div class="wrap split"><div><small>Download · v1.0.0</small><h2>NTFS4Mac</h2><p>Download the DMG and set up the dependencies in the project guide. Drag the app to Applications. Install the CLI separately as described in the README. Both commands below only inspect state.</p>
+<div class="buttons"><a href="https://github.com/zhouyeyu/NTFS4Mac/releases/tag/v1.0.0" class="primary">View GitHub release ↗</a></div><code class="file">NTFS4Mac-1.0.0.dmg</code></div>
+<div><p class="warning"><b>Before you install</b>The project was tested on macOS 26. Earlier releases have limited testing. Writes affect real data. Avoid writing to a damaged, encrypted or hibernated volume until its state is resolved.</p>
+<div class="code"><div><span>● ● ●</span><button data-copy="#cmd">Copy</button></div><pre><i># Inspect devices after installing the CLI</i>
+<code id="cmd">ntfs-cli list
+ntfs-cli status</code></pre></div>
+<div class="refs"><a href="https://github.com/zhouyeyu/NTFS4Mac#readme">README ↗</a><a href="https://github.com/zhouyeyu/NTFS4Mac/blob/main/README_CN.md">Chinese README ↗</a></div></div></div></section>
+<section id="faq"><div class="wrap split"><div><small>FAQ</small><h2>Common questions</h2><a href="https://github.com/zhouyeyu/NTFS4Mac/issues">Report an issue ↗</a></div><div><details><summary>Is the DMG enough?</summary><p>You also need fuse-t and ntfs-3g. Check their requirements and permissions before mounting.</p></details><details><summary>Can this demo change my drive?</summary><p>No. It displays an imaginary volume and has no access to your files or disks.</p></details><details><summary>How can I tell if a drive is writable?</summary><p>Look for RW beside your volume or run ntfs-cli status. If it is still read-only, avoid forcing a write.</p></details></div></div></section>
+<section id="agent"><div class="wrap split"><div><small>For agents　/　NTFS4Mac</small><h2>Ask an agent to check</h2><p>Copy this request to check your system, downloads and permissions before making changes.</p><div class="refs"><a href="en-guide.md">Markdown ↗</a><a href="../projects.json">JSON ↗</a><a href="../llms.txt">llms.txt ↗</a></div></div>
+<div class="prompt"><p id="ask">Review system support and dependencies for NTFS4Mac. Explain device identifiers, mount status, read-only checks and backups. Do not install drivers, mount, format or modify disks.
+
+Documentation → https://zhouyeyu.com/tools/ntfs4mac/en.html
+GitHub → https://github.com/zhouyeyu/NTFS4Mac
+Download → https://github.com/zhouyeyu/NTFS4Mac/releases/tag/v1.0.0</p><button data-copy="#ask">Copy prompt</button></div></div></section>
+</main><footer id="more"><div class="wrap"><a href="/">于昼夜 ↗</a><span>More open-source tools</span><a href="../jieju/en.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5Q7 3 12 6Q17 3 22 5V20Q17 18 12 21Q7 18 2 20Z M12 6V21M5 9l4 1m-4 3 4 1"/></svg> JieJu</a><a href="../podswitch/en.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11v3m4-8v12m4-16v20m4-16v12m4-9v6m4-4v2"/></svg> PodSwitch</a><a href="../ncm-dice/en.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r=".7"/><circle cx="8" cy="16" r=".7"/><circle cx="12" cy="12" r=".7"/><circle cx="16" cy="8" r=".7"/><circle cx="16" cy="16" r=".7"/></svg> NCM Dice</a></div></footer></body></html>

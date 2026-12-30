@@ -1,5 +1,17 @@
 'use strict';
 const one = s => document.querySelector(s);
+const ui=JSON.parse(one('#strings').textContent),d=ui.demo;
+if(one('.compare')){
+ const slider=one('.compare input');
+ slider.oninput=()=>one('.compare').style.setProperty('--cut',slider.value+'%');
+}
+function closeMenus(e){
+ document.querySelectorAll('header details[open]').forEach(el=>{
+  if(!el.contains(e.target)||e.target.closest('a')||e.key==='Escape')el.open=false;
+ });
+}
+document.addEventListener('click',closeMenus);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus(e)});
 function select(s,i) {
   document.querySelectorAll(s).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
 }
@@ -9,18 +21,18 @@ document.querySelectorAll('[data-copy]').forEach(button=>button.onclick=async()=
   button.disabled=true;
   try {
     await navigator.clipboard.writeText(source.innerText);
-    button.textContent='已复制 ✓';
+    button.textContent=ui.copied;
   } catch {
     const r=document.createRange();
     r.selectNodeContents(source);
     getSelection().removeAllRanges();
     getSelection().addRange(r);
-    button.textContent='已选中，请手动复制';
+    button.textContent=ui.selected;
   }
   setTimeout(()=>{button.textContent=original;button.disabled=false},2100);
 });
 if(one('.jp')){
- const words=[['夕日 · ゆうひ','名词，指傍晚的太阳。后面的「が」标出句子的主语。'],['湖 · みずうみ','名词，意为湖。这里的「に」表示太阳沉下去的方向。'],['沈む ＋ ていく','「ていく」描绘变化的过程。夕阳一点点沉下去。']];
+ const words=[['夕日 · ゆうひ',d[3]],['湖 · みずうみ',d[4]],['沈む ＋ ていく',d[5]]];
  document.querySelectorAll('.jp button').forEach((b,i)=>b.onclick=()=>{
    select('.jp button',i);
    one('#gloss b').textContent=words[i][0];
@@ -32,7 +44,7 @@ if(one('.sound')){
  function toggle(to=!quiet){
    quiet=to;
    one('.sound').classList.toggle('quiet',quiet);
-   one('.sound strong').textContent=quiet?'降噪模式':'通透模式';
+   one('.sound strong').textContent=quiet?d[2]:d[1];
    select('.switch button',Number(quiet));
  }
  one('#option').onclick=()=>toggle();
@@ -52,8 +64,8 @@ if(one('.dice')){
    current=seq=0; draw();
  }
  function draw(){
-   one('.play strong').textContent=['月亮邮局','潮汐以北','夜班轮渡','夏日残响','最后一班车'][current];
-   one('#track').textContent='0'+(current+1)+' / 05　·　'+(seq?'第 '+seq+' 次抽取':'示例歌单');
+   one('.play strong').textContent=d[8+current];
+   one('#track').textContent='0'+(current+1)+' / 05　·　'+(seq?d[2].replace('#',seq):d[1]);
    one('.record').style.transform='rotate('+seq*150+'deg)';
  }
  document.querySelectorAll('.switch button').forEach((b,i)=>b.onclick=()=>{mode=i;select('.switch button',i)});
@@ -71,7 +83,7 @@ if(one('.dice')){
 if(one('.drive')){
  one('#mount').onclick=()=>{
    const rw=one('.drive').classList.toggle('rw');
-   one('.drive b').textContent=rw?'读写 · RW':'只读 · RO';
-   one('#mount').textContent=rw?'还原为只读':'模拟切换为读写';
+   one('.drive b').textContent=rw?d[3]+' · RW':d[2]+' · RO';
+   one('#mount').textContent=rw?d[7]:d[6];
  };
 }

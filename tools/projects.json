@@ -3,7 +3,7 @@
     "name": "JieJu",
     "alternateName": "解句",
     "url": "https://zhouyeyu.com/tools/jieju/",
-    "description": "打开 PDF 或 EPUB，选中一句话，看假名、译文和句子结构。把生词连同原句存下来，复习时还能回到书里。",
+    "description": "用解句打开 PDF 或 EPUB。选中一句日语，就能在书页旁查看假名、译文和语法。遇到想记住的词，连同原句一起收藏。",
     "summary_en": "A local-first PDF and EPUB reader for language learners. Read Japanese with furigana, explore sentence structure and save vocabulary in context.",
     "codeRepository": "https://github.com/zhouyeyu/JieJu",
     "license": "Apache-2.0",
@@ -24,13 +24,19 @@
       "构建指南": "https://github.com/zhouyeyu/JieJu/blob/main/Docs/BUILDING.md",
       "隐私说明": "https://github.com/zhouyeyu/JieJu/blob/main/PRIVACY.md"
     },
-    "markdown": "https://zhouyeyu.com/tools/jieju/guide.md"
+    "markdown": "https://zhouyeyu.com/tools/jieju/guide.md",
+    "translations": {
+      "zh-Hans": "https://zhouyeyu.com/tools/jieju/",
+      "zh-Hant": "https://zhouyeyu.com/tools/jieju/zh-hant.html",
+      "en": "https://zhouyeyu.com/tools/jieju/en.html",
+      "ja": "https://zhouyeyu.com/tools/jieju/ja.html"
+    }
   },
   {
     "name": "PodSwitch",
     "alternateName": "PodSwitch",
     "url": "https://zhouyeyu.com/tools/podswitch/",
-    "description": "在 Mac 上双击任意一侧的 Option 键，在 AirPods 通透和降噪之间切换。刚在耳机上换过模式，快捷键也跟得上。",
+    "description": "PodSwitch 在 Mac 菜单栏里。连按两次任意一侧的 Option 键，在 AirPods 通透和降噪模式之间切换，手不用离开键盘。",
     "summary_en": "A native Mac menu bar app that reads the current AirPods listening mode and switches between Transparency and Noise Cancellation with a double tap of either Option key.",
     "codeRepository": "https://github.com/zhouyeyu/PodSwitch",
     "license": "MIT",
@@ -50,13 +56,19 @@
       "中文说明": "https://github.com/zhouyeyu/PodSwitch/blob/main/README.zh-Hans.md",
       "使用指南": "https://github.com/zhouyeyu/PodSwitch/blob/main/docs/guide.md"
     },
-    "markdown": "https://zhouyeyu.com/tools/podswitch/guide.md"
+    "markdown": "https://zhouyeyu.com/tools/podswitch/guide.md",
+    "translations": {
+      "zh-Hans": "https://zhouyeyu.com/tools/podswitch/",
+      "zh-Hant": "https://zhouyeyu.com/tools/podswitch/zh-hant.html",
+      "en": "https://zhouyeyu.com/tools/podswitch/en.html",
+      "ja": "https://zhouyeyu.com/tools/podswitch/ja.html"
+    }
   },
   {
     "name": "NCM Dice",
     "alternateName": "云音乐骰子",
     "url": "https://zhouyeyu.com/tools/ncm-dice/",
-    "description": "给 Mac 版网易云音乐的播放模式按钮加两颗骰子。每次切歌重新抽取，也可以跳过当前曲目，或用同一个种子重现顺序。",
+    "description": "给 Mac 版网易云音乐加两种随机模式。让每首歌都有机会再次出现，或者跳过刚听完的那首。喜欢这次的顺序？用同一个种子再来一遍。",
     "summary_en": "A macOS launcher for NetEase Cloud Music. Draw a fresh random track at each skip, exclude immediate repeats or replay a sequence with a seed.",
     "codeRepository": "https://github.com/zhouyeyu/NCM-Dice",
     "license": "MIT",
@@ -77,13 +89,19 @@
       "安全说明": "https://github.com/zhouyeyu/NCM-Dice/blob/main/SECURITY.md",
       "开发与测试": "https://github.com/zhouyeyu/NCM-Dice/blob/main/Docs/Development.md"
     },
-    "markdown": "https://zhouyeyu.com/tools/ncm-dice/guide.md"
+    "markdown": "https://zhouyeyu.com/tools/ncm-dice/guide.md",
+    "translations": {
+      "zh-Hans": "https://zhouyeyu.com/tools/ncm-dice/",
+      "zh-Hant": "https://zhouyeyu.com/tools/ncm-dice/zh-hant.html",
+      "en": "https://zhouyeyu.com/tools/ncm-dice/en.html",
+      "ja": "https://zhouyeyu.com/tools/ncm-dice/ja.html"
+    }
   },
   {
     "name": "NTFS4Mac",
     "alternateName": "NTFS4Mac",
     "url": "https://zhouyeyu.com/tools/ntfs4mac/",
-    "description": "在 Mac 上查看已连接的 NTFS 宗卷，确认目标后重新挂载为可读写，再从访达打开。也提供命令行工具。",
+    "description": "用 NTFS4Mac 找到接入的移动硬盘，核对卷名和容量，再把只读宗卷重新挂载为可读写。可以在访达里操作，也可以用命令行。",
     "summary_en": "A macOS utility and command-line tool for detecting NTFS volumes and remounting them read-write with fuse-t and ntfs-3g.",
     "codeRepository": "https://github.com/zhouyeyu/NTFS4Mac",
     "license": "MIT",
@@ -101,6 +119,12 @@
       "README": "https://github.com/zhouyeyu/NTFS4Mac#readme",
       "中文说明": "https://github.com/zhouyeyu/NTFS4Mac/blob/main/README_CN.md"
     },
-    "markdown": "https://zhouyeyu.com/tools/ntfs4mac/guide.md"
+    "markdown": "https://zhouyeyu.com/tools/ntfs4mac/guide.md",
+    "translations": {
+      "zh-Hans": "https://zhouyeyu.com/tools/ntfs4mac/",
+      "zh-Hant": "https://zhouyeyu.com/tools/ntfs4mac/zh-hant.html",
+      "en": "https://zhouyeyu.com/tools/ntfs4mac/en.html",
+      "ja": "https://zhouyeyu.com/tools/ntfs4mac/ja.html"
+    }
   }
 ]

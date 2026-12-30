@@ -1,23 +1,19 @@
 # NTFS4Mac · Mac 上的 NTFS 硬盘读写挂载工具
 
-A macOS utility and command-line tool for detecting NTFS volumes and remounting them read-write with fuse-t and ntfs-3g.
+用 NTFS4Mac 找到接入的移动硬盘，核对卷名和容量，再把只读宗卷重新挂载为可读写。可以在访达里操作，也可以用命令行。
 
-在 Mac 上查看已连接的 NTFS 宗卷，确认目标后重新挂载为可读写，再从访达打开。也提供命令行工具。
+- [NTFS4Mac](https://zhouyeyu.com/tools/ntfs4mac/)
+- [GitHub](https://github.com/zhouyeyu/NTFS4Mac)
+- [v1.0.0 · 正式版](https://github.com/zhouyeyu/NTFS4Mac/releases/tag/v1.0.0) · NTFS4Mac-1.0.0.dmg
+- macOS 14+ · fuse-t · MIT
 
-- 项目页 / Homepage: https://zhouyeyu.com/tools/ntfs4mac/
-- GitHub: https://github.com/zhouyeyu/NTFS4Mac
-- 版本 / Release: [v1.0.0 · 正式发布](https://github.com/zhouyeyu/NTFS4Mac/releases/tag/v1.0.0)
-- 安装包 / Package: NTFS4Mac-1.0.0.dmg
-- 平台 / Platform: macOS 14+ · fuse-t
-- 许可 / License: [MIT](https://github.com/zhouyeyu/NTFS4Mac/blob/main/LICENSE)
-
-## 使用
+## 如何使用
 
 1. 确认依赖 — 按项目说明准备 fuse-t 与 ntfs-3g。先核对 macOS 版本、组件来源和需要的权限。
 2. 查看宗卷 — 接入移动硬盘，对照卷名、容量与设备标识，确认是要操作的 NTFS 宗卷。先备份重要内容。
 3. 切换读写 — 关闭正在使用磁盘文件的程序，确认后再切换读写。完成后在访达中安全推出设备。
 
-## 安装前检查
+## 安装前须知
 
 从发行页获取 DMG。按仓库文档准备依赖，将应用拖入「应用程序」。命令行工具另按 README 安装，下面两条命令只查询设备和挂载状态。
 
@@ -36,8 +32,6 @@ A macOS utility and command-line tool for detecting NTFS volumes and remounting 
 ### 如何判断当前是否可写？
 
 在应用里查看选中的卷是否标记为 RW，也可以用 ntfs-cli status 查看挂载状态。若仍为只读，不要强制写入。
-
-## 文档
 
 - [README](https://github.com/zhouyeyu/NTFS4Mac#readme)
 - [中文说明](https://github.com/zhouyeyu/NTFS4Mac/blob/main/README_CN.md)

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NCM Dice · Two shuffle modes for NetEase Cloud Music on Mac | 于昼夜</title><meta name="description" content="Add two shuffle modes to NetEase Cloud Music on Mac. Give every song another chance, or skip the track you just heard. Use a seed to hear the same sequence again.">
+<link rel="canonical" href="https://zhouyeyu.com/tools/ncm-dice/en.html"><link rel="alternate" hreflang="zh-Hans" href="https://zhouyeyu.com/tools/ncm-dice/"><link rel="alternate" hreflang="zh-Hant" href="https://zhouyeyu.com/tools/ncm-dice/zh-hant.html"><link rel="alternate" hreflang="en" href="https://zhouyeyu.com/tools/ncm-dice/en.html"><link rel="alternate" hreflang="ja" href="https://zhouyeyu.com/tools/ncm-dice/ja.html"><link rel="alternate" hreflang="x-default" href="https://zhouyeyu.com/tools/ncm-dice/">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://zhouyeyu.com/tools/ncm-dice/en.html"><meta property="og:title" content="NCM Dice · Two shuffle modes for NetEase Cloud Music on Mac"><meta property="og:description" content="Add two shuffle modes to NetEase Cloud Music on Mac. Give every song another chance, or skip the track you just heard. Use a seed to hear the same sequence again."><meta property="og:image" content="https://zhouyeyu.com/tools/ncm-dice/en-cover.png" >
+<meta name="theme-color" content="#14110f"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/sun.svg"><link rel="alternate" type="text/markdown" href="en-guide.md">
+<link rel="alternate" type="application/json" href="../projects.json" title="Open tools">
+<link rel="stylesheet" href="../assets/site.css?v=2"><script type="application/json" id="strings">{"demo": ["Try both modes with five fictional tracks. This demo is silent.", "Sample queue", "Draw #", "Roll", "Random", "No repeats", "Seed", "Restart", "Moon Post", "North Tide", "Night Ferry", "Afterglow", "Last Bus", "Nightfall"], "copied": "Copied ✓", "selected": "Selected. Copy manually."}</script><script defer src="../assets/demo.js?v=2"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://zhouyeyu.com/tools/ncm-dice/#app",
+      "name": "NCM Dice",
+      "url": "https://zhouyeyu.com/tools/ncm-dice/en.html",
+      "description": "Add two shuffle modes to NetEase Cloud Music on Mac. Give every song another chance, or skip the track you just heard. Use a seed to hear the same sequence again.",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "author": {
+        "@type": "Person",
+        "name": "于昼夜",
+        "url": "https://zhouyeyu.com/",
+        "sameAs": "https://github.com/zhouyeyu"
+      },
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "macOS 13+ · Apple Silicon",
+      "softwareVersion": "0.3.0",
+      "releaseNotes": "https://github.com/zhouyeyu/NCM-Dice/releases/tag/v0.3.0",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://github.com/zhouyeyu/NCM-Dice/releases/tag/v0.3.0"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "NCM Dice",
+      "url": "https://zhouyeyu.com/tools/ncm-dice/en.html",
+      "description": "Add two shuffle modes to NetEase Cloud Music on Mac. Give every song another chance, or skip the track you just heard. Use a seed to hear the same sequence again.",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "author": {
+        "@type": "Person",
+        "name": "于昼夜",
+        "url": "https://zhouyeyu.com/",
+        "sameAs": "https://github.com/zhouyeyu"
+      },
+      "codeRepository": "https://github.com/zhouyeyu/NCM-Dice",
+      "programmingLanguage": [
+        "JavaScript",
+        "Shell"
+      ],
+      "targetProduct": {
+        "@id": "https://zhouyeyu.com/tools/ncm-dice/#app"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I switch modes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Click the playback mode button to the left of Previous. Right-click to choose a mode directly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this demo play my music?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Five fictional titles demonstrate the draw locally. The page never connects to your account or plays audio. The seed reproduces only this demo queue."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which player version was tested?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The project checked settings navigation with NetEase Cloud Music 3.1.15 on Apple silicon and tested track selection with a simulated queue. Client updates may affect compatibility."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "于昼夜",
+          "item": "https://zhouyeyu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "NCM Dice",
+          "item": "https://zhouyeyu.com/tools/ncm-dice/en.html"
+        }
+      ]
+    }
+  ]
+}</script></head>
+<body class="ncm-dice" id="top">
+<header><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r=".7"/><circle cx="8" cy="16" r=".7"/><circle cx="12" cy="12" r=".7"/><circle cx="16" cy="8" r=".7"/><circle cx="16" cy="16" r=".7"/></svg>NCM Dice</a>
+<nav><a href="#use">How it works</a><a href="#get">Download</a><a href="#faq">FAQ</a><a href="#agent">For agents</a><a href="#more">More tools</a></nav><a class="source" href="https://github.com/zhouyeyu/NCM-Dice">GitHub ↗</a>
+<details class="lang"><summary aria-label="Language"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>English</span>⌄</summary><div><a href="./" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="./zh-hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="./en.html" lang="en" hreflang="en" aria-current="page">English</a><a href="./ja.html" lang="ja" hreflang="ja">日本語</a></div></details>
+<details class="menu"><summary aria-label="Page navigation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><div><a href="#use">How it works</a><a href="#get">Download</a><a href="#faq">FAQ</a><a href="#agent">For agents</a><a href="#more">More tools</a></div></details></div></header>
+<main><div class="wrap">
+<section class="hero"><div class="intro"><small>Open source · <a href="LICENSE.txt">MIT</a></small>
+<h1>Roll for the <em>next track.</em></h1><p>Add two shuffle modes to NetEase Cloud Music on Mac. Give every song another chance, or skip the track you just heard. Use a seed to hear the same sequence again.</p>
+<div class="buttons"><a class="primary" href="#get"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Get the Mac app</a><a href="https://github.com/zhouyeyu/NCM-Dice">View source ↗</a></div></div>
+<figure class="stage"><div class="dice"><div class="vinyl"><div class="record"></div><div class="sleeve"><i>Nightfall</i><small>NOCTURNE 05</small></div></div>
+ <div class="play"><div aria-live="polite"><small id="track">01 / 05　·　Sample queue</small><strong>Moon Post</strong></div>
+ <button id="skip">Roll <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7zM18 5v14"/></svg></button></div>
+ <div class="switch"><button aria-pressed="true">⚄　Random</button><button aria-pressed="false">⚁　No repeats</button></div>
+ <form><label>Seed <input value="42" maxlength="12" required aria-label="Seed"></label><button>Restart ↺</button></form></div><figcaption>Try both modes with five fictional tracks. This demo is silent.</figcaption></figure></section>
+<dl><div><dt>v0.3.0</dt><dd>Preview</dd></div><div><dt>macOS 13+</dt><dd>Requires</dd></div><div><dt>2</dt><dd>Shuffle modes</dd></div><div><dt>Apple silicon</dt><dd>Prebuilt ZIP</dd></div></dl></div>
+<section id="use"><div class="wrap">
+<small>How it works　/　NCM Dice</small><h2>One queue, two ways to shuffle</h2><p class="lede">A fresh draw can play the same song twice. No repeats keeps the current track out of the next draw.</p>
+<div class="feature"><ol><li><span>01</span><h3>Five dots · Random</h3><p>Every skip or track ending draws from the entire queue with equal odds, including the current song.</p></li><li><span>02</span><h3>Two dots · No repeats</h3><p>When there is more than one track, exclude only the one playing now. It can still come back on a later draw.</p></li><li><span>03</span><h3>Replay with a seed</h3><p>Enter a seed in settings or the context menu. Keep the same queue and mode. For no repeats, start on the same song too.</p></li></ol><figure><a class="screen" href="NCM-Dice-Controls.png"><img loading="lazy" src="NCM-Dice-Controls.png" alt="NCM Dice mode controls in NetEase Cloud Music settings and the playback menu"></a><figcaption>NCM Dice mode controls in NetEase Cloud Music settings and the playback menu　<a href="NCM-Dice-Controls.png">Full image ↗</a></figcaption></figure></div></div></section>
+<section id="get"><div class="wrap split"><div><small>Download · v0.3.0</small><h2>NCM Dice</h2><p>Install the official player at /Applications/NeteaseMusic.app. Quit with ⌘Q and launch through NCM Dice. Launch the original app directly to restore its usual behavior. The prebuilt ZIP is for Apple silicon.</p>
+<div class="buttons"><a href="https://github.com/zhouyeyu/NCM-Dice/releases/tag/v0.3.0" class="primary">View GitHub release ↗</a></div><code class="file">NCM-Dice-0.3.0-macOS-arm64.zip</code></div>
+<div><p class="warning"><b>Before you install</b>The launcher opens a local Chromium debugging port. Other processes on this Mac could access the signed-in player. Use a trusted computer and fully quit the player to close the port. This preview has no Apple notarization.</p>
+<div class="code"><div><span>● ● ●</span><button data-copy="#cmd">Copy</button></div><pre><i># Fetch the source and inspect install.sh first</i>
+<code id="cmd">git clone --branch v0.3.0 --depth 1 https://github.com/zhouyeyu/NCM-Dice.git
+cd NCM-Dice</code></pre></div>
+<div class="refs"><a href="https://github.com/zhouyeyu/NCM-Dice#readme">README ↗</a><a href="https://github.com/zhouyeyu/NCM-Dice/blob/main/SECURITY.md">Security ↗</a><a href="https://github.com/zhouyeyu/NCM-Dice/blob/main/Docs/Development.md">Development ↗</a></div></div></div></section>
+<section id="faq"><div class="wrap split"><div><small>FAQ</small><h2>Common questions</h2><a href="https://github.com/zhouyeyu/NCM-Dice/issues">Report an issue ↗</a></div><div><details><summary>How do I switch modes?</summary><p>Click the playback mode button to the left of Previous. Right-click to choose a mode directly.</p></details><details><summary>Does this demo play my music?</summary><p>No. Five fictional titles demonstrate the draw locally. The page never connects to your account or plays audio. The seed reproduces only this demo queue.</p></details><details><summary>Which player version was tested?</summary><p>The project checked settings navigation with NetEase Cloud Music 3.1.15 on Apple silicon and tested track selection with a simulated queue. Client updates may affect compatibility.</p></details></div></div></section>
+<section id="agent"><div class="wrap split"><div><small>For agents　/　NCM Dice</small><h2>Ask an agent to check</h2><p>Copy this request to check your system, downloads and permissions before making changes.</p><div class="refs"><a href="en-guide.md">Markdown ↗</a><a href="../projects.json">JSON ↗</a><a href="../llms.txt">llms.txt ↗</a></div></div>
+<div class="prompt"><p id="ask">Check my Mac chip and player version. Explain both draw modes and how to replay a sequence, then review the local debugging port, how to close it and how to restore normal playback. Do not launch the player.
+
+Documentation → https://zhouyeyu.com/tools/ncm-dice/en.html
+GitHub → https://github.com/zhouyeyu/NCM-Dice
+Download → https://github.com/zhouyeyu/NCM-Dice/releases/tag/v0.3.0</p><button data-copy="#ask">Copy prompt</button></div></div></section>
+</main><footer id="more"><div class="wrap"><a href="/">于昼夜 ↗</a><span>More open-source tools</span><a href="../jieju/en.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5Q7 3 12 6Q17 3 22 5V20Q17 18 12 21Q7 18 2 20Z M12 6V21M5 9l4 1m-4 3 4 1"/></svg> JieJu</a><a href="../podswitch/en.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11v3m4-8v12m4-16v20m4-16v12m4-9v6m4-4v2"/></svg> PodSwitch</a><a href="../ntfs4mac/en.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14L5 4h14l3 10v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Zm0 0h20M6 17h1m3 0h1"/></svg> NTFS4Mac</a></div></footer></body></html>

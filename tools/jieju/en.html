@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JieJu · A local-first Japanese reader for PDF and EPUB | 于昼夜</title><meta name="description" content="Open a PDF or EPUB in JieJu. Select a sentence to see readings, translation and grammar beside the page. Save a word with the line where you found it.">
+<link rel="canonical" href="https://zhouyeyu.com/tools/jieju/en.html"><link rel="alternate" hreflang="zh-Hans" href="https://zhouyeyu.com/tools/jieju/"><link rel="alternate" hreflang="zh-Hant" href="https://zhouyeyu.com/tools/jieju/zh-hant.html"><link rel="alternate" hreflang="en" href="https://zhouyeyu.com/tools/jieju/en.html"><link rel="alternate" hreflang="ja" href="https://zhouyeyu.com/tools/jieju/ja.html"><link rel="alternate" hreflang="x-default" href="https://zhouyeyu.com/tools/jieju/">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://zhouyeyu.com/tools/jieju/en.html"><meta property="og:title" content="JieJu · A local-first Japanese reader for PDF and EPUB"><meta property="og:description" content="Open a PDF or EPUB in JieJu. Select a sentence to see readings, translation and grammar beside the page. Save a word with the line where you found it."><meta property="og:image" content="https://zhouyeyu.com/tools/jieju/en-cover.png" >
+<meta name="theme-color" content="#14110f"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/sun.svg"><link rel="alternate" type="text/markdown" href="en-guide.md">
+<link rel="alternate" type="application/json" href="../projects.json" title="Open tools">
+<link rel="stylesheet" href="../assets/site.css?v=2"><script type="application/json" id="strings">{"demo": ["Drag to compare the original sentence with its readings.", "Select a Japanese word to explore its role in the sentence.", "The setting sun slowly sinks into the lake.", "The evening sun. The particle が marks the subject.", "A lake. Here に marks the direction in which the sun sinks.", "ていく describes gradual change. The sun sinks little by little."], "copied": "Copied ✓", "selected": "Selected. Copy manually."}</script><script defer src="../assets/demo.js?v=2"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://zhouyeyu.com/tools/jieju/#app",
+      "name": "JieJu",
+      "url": "https://zhouyeyu.com/tools/jieju/en.html",
+      "description": "Open a PDF or EPUB in JieJu. Select a sentence to see readings, translation and grammar beside the page. Save a word with the line where you found it.",
+      "license": "https://spdx.org/licenses/Apache-2.0.html",
+      "author": {
+        "@type": "Person",
+        "name": "于昼夜",
+        "url": "https://zhouyeyu.com/",
+        "sameAs": "https://github.com/zhouyeyu"
+      },
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "macOS 14+ · Apple Silicon",
+      "softwareVersion": "0.0.1",
+      "releaseNotes": "https://github.com/zhouyeyu/JieJu/releases/tag/v0.0.1",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://github.com/zhouyeyu/JieJu/releases/tag/v0.0.1"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "JieJu",
+      "url": "https://zhouyeyu.com/tools/jieju/en.html",
+      "description": "Open a PDF or EPUB in JieJu. Select a sentence to see readings, translation and grammar beside the page. Save a word with the line where you found it.",
+      "license": "https://spdx.org/licenses/Apache-2.0.html",
+      "author": {
+        "@type": "Person",
+        "name": "于昼夜",
+        "url": "https://zhouyeyu.com/",
+        "sameAs": "https://github.com/zhouyeyu"
+      },
+      "codeRepository": "https://github.com/zhouyeyu/JieJu",
+      "programmingLanguage": [
+        "Swift",
+        "C#"
+      ],
+      "targetProduct": {
+        "@id": "https://zhouyeyu.com/tools/jieju/#app"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does JieJu upload my book?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The default Ollama service runs locally and receives the selection plus limited context. A remote OpenAI-compatible provider receives those excerpts if you configure one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use a scanned PDF or Windows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PDFs need selectable text. The Windows preview supports paginated EPUB reading. PDF support is still in development."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are explanations missing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The app ships without Ollama or a model. Start the service, install a model such as qwen2.5:1.5b-instruct and test the connection in settings."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "于昼夜",
+          "item": "https://zhouyeyu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "JieJu",
+          "item": "https://zhouyeyu.com/tools/jieju/en.html"
+        }
+      ]
+    }
+  ]
+}</script></head>
+<body class="jieju" id="top">
+<header><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5Q7 3 12 6Q17 3 22 5V20Q17 18 12 21Q7 18 2 20Z M12 6V21M5 9l4 1m-4 3 4 1"/></svg>JieJu</a>
+<nav><a href="#use">How it works</a><a href="#get">Download</a><a href="#faq">FAQ</a><a href="#agent">For agents</a><a href="#more">More tools</a></nav><a class="source" href="https://github.com/zhouyeyu/JieJu">GitHub ↗</a>
+<details class="lang"><summary aria-label="Language"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>English</span>⌄</summary><div><a href="./" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="./zh-hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="./en.html" lang="en" hreflang="en" aria-current="page">English</a><a href="./ja.html" lang="ja" hreflang="ja">日本語</a></div></details>
+<details class="menu"><summary aria-label="Page navigation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><div><a href="#use">How it works</a><a href="#get">Download</a><a href="#faq">FAQ</a><a href="#agent">For agents</a><a href="#more">More tools</a></div></details></div></header>
+<main><div class="wrap">
+<section class="hero"><div class="intro"><small>Open source · <a href="LICENSE.txt">Apache-2.0</a></small>
+<h1>Read Japanese <em>in context.</em></h1><p>Open a PDF or EPUB in JieJu. Select a sentence to see readings, translation and grammar beside the page. Save a word with the line where you found it.</p>
+<div class="buttons"><a class="primary" href="#get"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Get the Mac app</a><a href="https://github.com/zhouyeyu/JieJu">View source ↗</a></div></div>
+<figure class="stage"><div class="compare" style="--cut:33%">
+   <div class="scene mono"><span lang="ja"><ruby>夕日<rt>ゆうひ</rt></ruby>が<ruby>湖<rt>みずうみ</rt></ruby>に<ruby>沈<rt>しず</rt></ruby>んでいく。</span></div><div class="scene color"><span lang="ja"><ruby>夕日<rt>ゆうひ</rt></ruby>が<ruby>湖<rt>みずうみ</rt></ruby>に<ruby>沈<rt>しず</rt></ruby>んでいく。</span></div>
+   <span class="before">Original</span><span class="after">Furigana</span>
+   <span class="slider"></span><input aria-label="Drag to compare the original sentence with its readings." type="range" min="0" max="100" value="33"></div><figcaption>Drag to compare the original sentence with its readings.</figcaption></figure></section>
+<dl><div><dt>v0.0.1</dt><dd>Preview</dd></div><div><dt>macOS 14+</dt><dd>Requires</dd></div><div><dt>PDF + EPUB</dt><dd>Book formats</dd></div><div><dt>Ollama</dt><dd>Local analysis</dd></div></dl></div>
+<section id="use"><div class="wrap">
+<small>How it works　/　JieJu</small><h2>From a word back to the page</h2><p class="lede">A sentence makes a better memory cue than an isolated definition. Keep it with the word and return to the book when you review.</p>
+<div class="feature"><ol><li><span>01</span><h3>Open a book</h3><p>Use a PDF with selectable text or a reflowable EPUB. Furigana stays out of the text you copy.</p></li><li><span>02</span><h3>Select a sentence</h3><p>Start with the translation, then explore its structure and verb forms. A single word gets a shorter explanation.</p></li><li><span>03</span><h3>Save the context</h3><p>Keep the word and its meaning here. Follow the saved passage back to the original page.</p></li></ol><figure><div class="leaf"><div class="jp" lang="ja" role="group" aria-label="語句"><button aria-pressed="false"><ruby>夕日<rt>ゆうひ</rt></ruby></button>が<button aria-pressed="false"><ruby>湖<rt>みずうみ</rt></ruby></button>に<button aria-pressed="true"><ruby>沈<rt>しず</rt></ruby>んでいく</button>。</div>
+ <p class="trans">The setting sun slowly sinks into the lake.</p><div id="gloss" aria-live="polite"><b>沈む ＋ ていく</b><p>ていく describes gradual change. The sun sinks little by little.</p></div></div><figcaption>Select a Japanese word to explore its role in the sentence.</figcaption></figure></div></div></section>
+<section id="get"><div class="wrap split"><div><small>Download · v0.0.1</small><h2>JieJu</h2><p>The preview DMG is for Apple silicon. Check it against the .sha256 file on the release page. Building from source requires macOS 14 or later and Xcode 16 or later. Install Ollama and a model separately for local analysis.</p>
+<div class="buttons"><a href="https://github.com/zhouyeyu/JieJu/releases/tag/v0.0.1" class="primary">View GitHub release ↗</a></div><code class="file">JieJu-0.0.1-macOS-arm64.dmg</code></div>
+<div><p class="warning"><b>Before you install</b>This preview is ad hoc signed and has no Apple notarization. macOS may block it. Keep system protections enabled. The Windows preview is available as source.</p>
+<div class="code"><div><span>● ● ●</span><button data-copy="#cmd">Copy</button></div><pre><i># Build for macOS</i>
+<code id="cmd">git clone https://github.com/zhouyeyu/JieJu.git
+cd JieJu
+./scripts/build-macos.sh</code></pre></div>
+<div class="refs"><a href="https://github.com/zhouyeyu/JieJu#readme">README ↗</a><a href="https://github.com/zhouyeyu/JieJu/blob/main/Apps/Windows/README.md">Windows guide ↗</a><a href="https://github.com/zhouyeyu/JieJu/blob/main/Docs/BUILDING.md">Build guide ↗</a><a href="https://github.com/zhouyeyu/JieJu/blob/main/PRIVACY.md">Privacy ↗</a></div></div></div></section>
+<section id="faq"><div class="wrap split"><div><small>FAQ</small><h2>Common questions</h2><a href="https://github.com/zhouyeyu/JieJu/issues">Report an issue ↗</a></div><div><details><summary>Does JieJu upload my book?</summary><p>The default Ollama service runs locally and receives the selection plus limited context. A remote OpenAI-compatible provider receives those excerpts if you configure one.</p></details><details><summary>Can I use a scanned PDF or Windows?</summary><p>PDFs need selectable text. The Windows preview supports paginated EPUB reading. PDF support is still in development.</p></details><details><summary>Why are explanations missing?</summary><p>The app ships without Ollama or a model. Start the service, install a model such as qwen2.5:1.5b-instruct and test the connection in settings.</p></details></div></div></section>
+<section id="agent"><div class="wrap split"><div><small>For agents　/　JieJu</small><h2>Ask an agent to check</h2><p>Copy this request to check your system, downloads and permissions before making changes.</p><div class="refs"><a href="en-guide.md">Markdown ↗</a><a href="../projects.json">JSON ↗</a><a href="../llms.txt">llms.txt ↗</a></div></div>
+<div class="prompt"><p id="ask">Check whether JieJu fits my computer. Explain the Apple silicon preview, Mac and Windows build options, signing limits, Ollama setup and where text goes. Keep my books private and leave system protections on.
+
+Documentation → https://zhouyeyu.com/tools/jieju/en.html
+GitHub → https://github.com/zhouyeyu/JieJu
+Download → https://github.com/zhouyeyu/JieJu/releases/tag/v0.0.1</p><button data-copy="#ask">Copy prompt</button></div></div></section>
+</main><footer id="more"><div class="wrap"><a href="/">于昼夜 ↗</a><span>More open-source tools</span><a href="../podswitch/en.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11v3m4-8v12m4-16v20m4-16v12m4-9v6m4-4v2"/></svg> PodSwitch</a><a href="../ncm-dice/en.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r=".7"/><circle cx="8" cy="16" r=".7"/><circle cx="12" cy="12" r=".7"/><circle cx="16" cy="8" r=".7"/><circle cx="16" cy="16" r=".7"/></svg> NCM Dice</a><a href="../ntfs4mac/en.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14L5 4h14l3 10v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Zm0 0h20M6 17h1m3 0h1"/></svg> NTFS4Mac</a></div></footer></body></html>

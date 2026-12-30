@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解句 JieJu · PDF と EPUB で日本語を学ぶためのリーダー | 于昼夜</title><meta name="description" content="解句で PDF や EPUB を開き、気になる一文を選択。ふりがな、訳、文の構造を本の横で確認できます。覚えたい単語は例文と一緒に保存できます。">
+<link rel="canonical" href="https://zhouyeyu.com/tools/jieju/ja.html"><link rel="alternate" hreflang="zh-Hans" href="https://zhouyeyu.com/tools/jieju/"><link rel="alternate" hreflang="zh-Hant" href="https://zhouyeyu.com/tools/jieju/zh-hant.html"><link rel="alternate" hreflang="en" href="https://zhouyeyu.com/tools/jieju/en.html"><link rel="alternate" hreflang="ja" href="https://zhouyeyu.com/tools/jieju/ja.html"><link rel="alternate" hreflang="x-default" href="https://zhouyeyu.com/tools/jieju/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://zhouyeyu.com/tools/jieju/ja.html"><meta property="og:title" content="解句 JieJu · PDF と EPUB で日本語を学ぶためのリーダー"><meta property="og:description" content="解句で PDF や EPUB を開き、気になる一文を選択。ふりがな、訳、文の構造を本の横で確認できます。覚えたい単語は例文と一緒に保存できます。"><meta property="og:image" content="https://zhouyeyu.com/tools/jieju/ja-cover.png" >
+<meta name="theme-color" content="#14110f"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/sun.svg"><link rel="alternate" type="text/markdown" href="ja-guide.md">
+<link rel="alternate" type="application/json" href="../projects.json" title="Open tools">
+<link rel="stylesheet" href="../assets/site.css?v=2"><script type="application/json" id="strings">{"demo": ["境界線を動かすと、原文とふりがな付きの文を比較できます。", "単語を選ぶと、文中での意味と役割を確認できます。", "夕日がゆっくりと湖に沈む様子。", "夕方の太陽。「が」は文の主語を示します。", "水をたたえた湖。「に」は夕日が沈む方向を表します。", "「ていく」は変化が進む様子を表します。夕日が少しずつ沈みます。"], "copied": "コピーしました ✓", "selected": "選択済み。手動でコピーしてください。"}</script><script defer src="../assets/demo.js?v=2"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://zhouyeyu.com/tools/jieju/#app",
+      "name": "JieJu",
+      "url": "https://zhouyeyu.com/tools/jieju/ja.html",
+      "description": "解句で PDF や EPUB を開き、気になる一文を選択。ふりがな、訳、文の構造を本の横で確認できます。覚えたい単語は例文と一緒に保存できます。",
+      "license": "https://spdx.org/licenses/Apache-2.0.html",
+      "author": {
+        "@type": "Person",
+        "name": "于昼夜",
+        "url": "https://zhouyeyu.com/",
+        "sameAs": "https://github.com/zhouyeyu"
+      },
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "macOS 14+ · Apple Silicon",
+      "softwareVersion": "0.0.1",
+      "releaseNotes": "https://github.com/zhouyeyu/JieJu/releases/tag/v0.0.1",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://github.com/zhouyeyu/JieJu/releases/tag/v0.0.1"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "JieJu",
+      "url": "https://zhouyeyu.com/tools/jieju/ja.html",
+      "description": "解句で PDF や EPUB を開き、気になる一文を選択。ふりがな、訳、文の構造を本の横で確認できます。覚えたい単語は例文と一緒に保存できます。",
+      "license": "https://spdx.org/licenses/Apache-2.0.html",
+      "author": {
+        "@type": "Person",
+        "name": "于昼夜",
+        "url": "https://zhouyeyu.com/",
+        "sameAs": "https://github.com/zhouyeyu"
+      },
+      "codeRepository": "https://github.com/zhouyeyu/JieJu",
+      "programmingLanguage": [
+        "Swift",
+        "C#"
+      ],
+      "targetProduct": {
+        "@id": "https://zhouyeyu.com/tools/jieju/#app"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "ja",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "本を丸ごと送信しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "標準ではローカルの Ollama に選択範囲と前後の一部だけを渡します。外部の OpenAI 互換サービスを設定した場合は、その範囲が指定のサービスに送られます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "スキャンした PDF や Windows は使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PDF には選択可能な文字が必要です。Windows プレビュー版では EPUB をページ単位で読めます。PDF 対応は開発中です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "解説が表示されない場合は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ollama やモデルは同梱されていません。サービスを起動し、qwen2.5:1.5b-instruct などのモデルを入れて設定から接続を確認します。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "于昼夜",
+          "item": "https://zhouyeyu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "JieJu",
+          "item": "https://zhouyeyu.com/tools/jieju/ja.html"
+        }
+      ]
+    }
+  ]
+}</script></head>
+<body class="jieju" id="top">
+<header><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5Q7 3 12 6Q17 3 22 5V20Q17 18 12 21Q7 18 2 20Z M12 6V21M5 9l4 1m-4 3 4 1"/></svg>JieJu</a>
+<nav><a href="#use">使い方</a><a href="#get">ダウンロード</a><a href="#faq">よくある質問</a><a href="#agent">エージェント</a><a href="#more">他のツール</a></nav><a class="source" href="https://github.com/zhouyeyu/JieJu">GitHub ↗</a>
+<details class="lang"><summary aria-label="言語"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>日本語</span>⌄</summary><div><a href="./" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="./zh-hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="./en.html" lang="en" hreflang="en">English</a><a href="./ja.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></div></details>
+<details class="menu"><summary aria-label="ページ内メニュー"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><div><a href="#use">使い方</a><a href="#get">ダウンロード</a><a href="#faq">よくある質問</a><a href="#agent">エージェント</a><a href="#more">他のツール</a></div></details></div></header>
+<main><div class="wrap">
+<section class="hero"><div class="intro"><small>オープンソース · <a href="LICENSE.txt">Apache-2.0</a></small>
+<h1>原文のまま、 <em>一文ずつ理解する。</em></h1><p>解句で PDF や EPUB を開き、気になる一文を選択。ふりがな、訳、文の構造を本の横で確認できます。覚えたい単語は例文と一緒に保存できます。</p>
+<div class="buttons"><a class="primary" href="#get"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Mac 版を入手</a><a href="https://github.com/zhouyeyu/JieJu">ソースを見る ↗</a></div></div>
+<figure class="stage"><div class="compare" style="--cut:33%">
+   <div class="scene mono"><span lang="ja"><ruby>夕日<rt>ゆうひ</rt></ruby>が<ruby>湖<rt>みずうみ</rt></ruby>に<ruby>沈<rt>しず</rt></ruby>んでいく。</span></div><div class="scene color"><span lang="ja"><ruby>夕日<rt>ゆうひ</rt></ruby>が<ruby>湖<rt>みずうみ</rt></ruby>に<ruby>沈<rt>しず</rt></ruby>んでいく。</span></div>
+   <span class="before">原文</span><span class="after">ふりがな</span>
+   <span class="slider"></span><input aria-label="境界線を動かすと、原文とふりがな付きの文を比較できます。" type="range" min="0" max="100" value="33"></div><figcaption>境界線を動かすと、原文とふりがな付きの文を比較できます。</figcaption></figure></section>
+<dl><div><dt>v0.0.1</dt><dd>プレビュー版</dd></div><div><dt>macOS 14+</dt><dd>対応 OS</dd></div><div><dt>PDF + EPUB</dt><dd>対応形式</dd></div><div><dt>Ollama</dt><dd>ローカル解析</dd></div></dl></div>
+<section id="use"><div class="wrap">
+<small>使い方　/　JieJu</small><h2>一語から、元のページへ</h2><p class="lede">短い訳で意味をつかみ、詳しく知りたいときは文の構造や活用まで確認できます。</p>
+<div class="feature"><ol><li><span>01</span><h3>本を開く</h3><p>テキストを選択できる PDF、またはリフロー型の EPUB を開きます。ふりがなはコピーした文章に混ざりません。</p></li><li><span>02</span><h3>文を選ぶ</h3><p>訳から読み始め、構文や活用を確認します。単語やフレーズだけを選ぶこともできます。</p></li><li><span>03</span><h3>文脈を残す</h3><p>単語とその場での意味を保存。復習カードから元のページに戻って読み直せます。</p></li></ol><figure><div class="leaf"><div class="jp" lang="ja" role="group" aria-label="語句"><button aria-pressed="false"><ruby>夕日<rt>ゆうひ</rt></ruby></button>が<button aria-pressed="false"><ruby>湖<rt>みずうみ</rt></ruby></button>に<button aria-pressed="true"><ruby>沈<rt>しず</rt></ruby>んでいく</button>。</div>
+ <p class="trans">夕日がゆっくりと湖に沈む様子。</p><div id="gloss" aria-live="polite"><b>沈む ＋ ていく</b><p>「ていく」は変化が進む様子を表します。夕日が少しずつ沈みます。</p></div></div><figcaption>単語を選ぶと、文中での意味と役割を確認できます。</figcaption></figure></div></div></section>
+<section id="get"><div class="wrap split"><div><small>ダウンロード · v0.0.1</small><h2>JieJu</h2><p>配布用 DMG は Apple シリコン向けです。同じページの .sha256 と照合してください。ビルドには macOS 14 以降と Xcode 16 以降が必要です。ローカル解析には Ollama とモデルを別途用意します。</p>
+<div class="buttons"><a href="https://github.com/zhouyeyu/JieJu/releases/tag/v0.0.1" class="primary">GitHub で配布版を見る ↗</a></div><code class="file">JieJu-0.0.1-macOS-arm64.dmg</code></div>
+<div><p class="warning"><b>インストールの前に</b>アドホック署名のプレビュー版で、Apple の公証は受けていません。起動できない場合もシステムの保護は維持してください。Windows 版はソースからビルドします。</p>
+<div class="code"><div><span>● ● ●</span><button data-copy="#cmd">コピー</button></div><pre><i># macOS 版のビルド</i>
+<code id="cmd">git clone https://github.com/zhouyeyu/JieJu.git
+cd JieJu
+./scripts/build-macos.sh</code></pre></div>
+<div class="refs"><a href="https://github.com/zhouyeyu/JieJu#readme">README ↗</a><a href="https://github.com/zhouyeyu/JieJu/blob/main/Apps/Windows/README.md">Windows ガイド ↗</a><a href="https://github.com/zhouyeyu/JieJu/blob/main/Docs/BUILDING.md">ビルド手順 ↗</a><a href="https://github.com/zhouyeyu/JieJu/blob/main/PRIVACY.md">プライバシー ↗</a></div></div></div></section>
+<section id="faq"><div class="wrap split"><div><small>FAQ</small><h2>よくある質問</h2><a href="https://github.com/zhouyeyu/JieJu/issues">問題を報告 ↗</a></div><div><details><summary>本を丸ごと送信しますか？</summary><p>標準ではローカルの Ollama に選択範囲と前後の一部だけを渡します。外部の OpenAI 互換サービスを設定した場合は、その範囲が指定のサービスに送られます。</p></details><details><summary>スキャンした PDF や Windows は使えますか？</summary><p>PDF には選択可能な文字が必要です。Windows プレビュー版では EPUB をページ単位で読めます。PDF 対応は開発中です。</p></details><details><summary>解説が表示されない場合は？</summary><p>Ollama やモデルは同梱されていません。サービスを起動し、qwen2.5:1.5b-instruct などのモデルを入れて設定から接続を確認します。</p></details></div></div></section>
+<section id="agent"><div class="wrap split"><div><small>エージェント　/　JieJu</small><h2>エージェントに確認を依頼</h2><p>環境や配布ファイル、必要な権限を確認するための依頼文です。変更は行いません。</p><div class="refs"><a href="ja-guide.md">Markdown ↗</a><a href="../projects.json">JSON ↗</a><a href="../llms.txt">llms.txt ↗</a></div></div>
+<div class="prompt"><p id="ask">私の環境で JieJu が使えるか確認してください。Apple シリコン向け配布版と Mac・Windows のビルド方法、署名、Ollama の準備、選択した文章の送信先を説明してください。本の送信や保護設定の変更はしないでください。
+
+ドキュメント → https://zhouyeyu.com/tools/jieju/ja.html
+GitHub → https://github.com/zhouyeyu/JieJu
+ダウンロード → https://github.com/zhouyeyu/JieJu/releases/tag/v0.0.1</p><button data-copy="#ask">依頼文をコピー</button></div></div></section>
+</main><footer id="more"><div class="wrap"><a href="/">于昼夜 ↗</a><span>他のオープンソースツール</span><a href="../podswitch/ja.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11v3m4-8v12m4-16v20m4-16v12m4-9v6m4-4v2"/></svg> PodSwitch</a><a href="../ncm-dice/ja.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r=".7"/><circle cx="8" cy="16" r=".7"/><circle cx="12" cy="12" r=".7"/><circle cx="16" cy="8" r=".7"/><circle cx="16" cy="16" r=".7"/></svg> NCM Dice</a><a href="../ntfs4mac/ja.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14L5 4h14l3 10v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Zm0 0h20M6 17h1m3 0h1"/></svg> NTFS4Mac</a></div></footer></body></html>

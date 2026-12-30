@@ -1,15 +1,14 @@
 <!doctype html>
 <html lang="zh-Hans"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NTFS4Mac · Mac 上的 NTFS 硬盘读写挂载工具 | 于昼夜</title>
-<meta name="description" content="在 Mac 上查看已连接的 NTFS 宗卷，确认目标后重新挂载为可读写，再从访达打开。也提供命令行工具。"><link rel="canonical" href="https://zhouyeyu.com/tools/ntfs4mac/">
+<title>NTFS4Mac · Mac 上的 NTFS 硬盘读写挂载工具 | 于昼夜</title><meta name="description" content="用 NTFS4Mac 找到接入的移动硬盘，核对卷名和容量，再把只读宗卷重新挂载为可读写。可以在访达里操作，也可以用命令行。">
+<link rel="canonical" href="https://zhouyeyu.com/tools/ntfs4mac/"><link rel="alternate" hreflang="zh-Hans" href="https://zhouyeyu.com/tools/ntfs4mac/"><link rel="alternate" hreflang="zh-Hant" href="https://zhouyeyu.com/tools/ntfs4mac/zh-hant.html"><link rel="alternate" hreflang="en" href="https://zhouyeyu.com/tools/ntfs4mac/en.html"><link rel="alternate" hreflang="ja" href="https://zhouyeyu.com/tools/ntfs4mac/ja.html"><link rel="alternate" hreflang="x-default" href="https://zhouyeyu.com/tools/ntfs4mac/">
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
-<meta property="og:url" content="https://zhouyeyu.com/tools/ntfs4mac/"><meta property="og:title" content="NTFS4Mac · Mac 上的 NTFS 硬盘读写挂载工具">
-<meta property="og:description" content="在 Mac 上查看已连接的 NTFS 宗卷，确认目标后重新挂载为可读写，再从访达打开。也提供命令行工具。"><meta property="og:image" content="https://zhouyeyu.com/tools/ntfs4mac/cover.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://zhouyeyu.com/tools/ntfs4mac/"><meta property="og:title" content="NTFS4Mac · Mac 上的 NTFS 硬盘读写挂载工具"><meta property="og:description" content="用 NTFS4Mac 找到接入的移动硬盘，核对卷名和容量，再把只读宗卷重新挂载为可读写。可以在访达里操作，也可以用命令行。"><meta property="og:image" content="https://zhouyeyu.com/tools/ntfs4mac/cover.png" >
+<meta name="theme-color" content="#14110f"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/sun.svg"><link rel="alternate" type="text/markdown" href="guide.md">
 <link rel="alternate" type="application/json" href="../projects.json" title="Open tools">
-<link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/demo.js"></script>
+<link rel="stylesheet" href="../assets/site.css?v=2"><script type="application/json" id="strings">{"demo": ["点击按钮预览只读和读写状态。演示不会访问本机磁盘。", "外置磁盘", "只读", "读写", "已用 318 GB", "共 512 GB", "模拟切换为读写", "还原为只读"], "copied": "已复制 ✓", "selected": "已选中，请手动复制"}</script><script defer src="../assets/demo.js?v=2"></script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -18,7 +17,7 @@
       "@id": "https://zhouyeyu.com/tools/ntfs4mac/#app",
       "name": "NTFS4Mac",
       "url": "https://zhouyeyu.com/tools/ntfs4mac/",
-      "description": "在 Mac 上查看已连接的 NTFS 宗卷，确认目标后重新挂载为可读写，再从访达打开。也提供命令行工具。",
+      "description": "用 NTFS4Mac 找到接入的移动硬盘，核对卷名和容量，再把只读宗卷重新挂载为可读写。可以在访达里操作，也可以用命令行。",
       "license": "https://spdx.org/licenses/MIT.html",
       "author": {
         "@type": "Person",
@@ -42,7 +41,7 @@
       "@type": "SoftwareSourceCode",
       "name": "NTFS4Mac",
       "url": "https://zhouyeyu.com/tools/ntfs4mac/",
-      "description": "在 Mac 上查看已连接的 NTFS 宗卷，确认目标后重新挂载为可读写，再从访达打开。也提供命令行工具。",
+      "description": "用 NTFS4Mac 找到接入的移动硬盘，核对卷名和容量，再把只读宗卷重新挂载为可读写。可以在访达里操作，也可以用命令行。",
       "license": "https://spdx.org/licenses/MIT.html",
       "author": {
         "@type": "Person",
@@ -108,31 +107,35 @@
     }
   ]
 }</script></head>
-<body class="ntfs4mac">
-<header><div class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 32 32" fill="currentColor"><path d="M2 17a14 14 0 0 1 28 0Zm0 2h28l-1 3H3Zm3 5h22l-3 3H8Z"/></svg> 于昼夜</a>
-<nav aria-label="开源工具"><a href="../jieju/">JieJu</a><a href="../podswitch/">PodSwitch</a><a href="../ncm-dice/">NCM Dice</a><a href="../ntfs4mac/" aria-current="page">NTFS4Mac</a></nav><a class="source" href="https://github.com/zhouyeyu/NTFS4Mac">GitHub ↗</a></div></header>
-<main class="wrap">
-<section class="hero"><div class="intro">
-<small class="kicker">04 / 04　——　STORAGE & FILES</small>
-<h1>NTFS<em>4Mac</em></h1><h2>让移动硬盘也能写入。</h2><p>在 Mac 上查看已连接的 NTFS 宗卷，确认目标后重新挂载为可读写，再从访达打开。也提供命令行工具。</p>
-<div class="buttons"><a class="primary" href="#get">获取 Mac 版　↓</a><a href="https://github.com/zhouyeyu/NTFS4Mac">查看源码　↗</a></div>
-<div class="meta"><span>v1.0.0 · 正式发布</span>macOS 14+ · fuse-t</div>
-</div><div class="stage"><div class="drive"><div class="disk" aria-hidden="true"><span>NTFS</span></div>
- <div class="driveinfo"><div><small>外置磁盘　/　NTFS</small><strong>Archive</strong></div><b aria-live="polite">只读 · RO</b></div>
+<body class="ntfs4mac" id="top">
+<header><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14L5 4h14l3 10v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Zm0 0h20M6 17h1m3 0h1"/></svg>NTFS4Mac</a>
+<nav><a href="#use">用法</a><a href="#get">下载</a><a href="#faq">常见问题</a><a href="#agent">给 Agent</a><a href="#more">其他工具</a></nav><a class="source" href="https://github.com/zhouyeyu/NTFS4Mac">GitHub ↗</a>
+<details class="lang"><summary aria-label="语言"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>简体中文</span>⌄</summary><div><a href="./" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a><a href="./zh-hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="./en.html" lang="en" hreflang="en">English</a><a href="./ja.html" lang="ja" hreflang="ja">日本語</a></div></details>
+<details class="menu"><summary aria-label="页面导航"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><div><a href="#use">用法</a><a href="#get">下载</a><a href="#faq">常见问题</a><a href="#agent">给 Agent</a><a href="#more">其他工具</a></div></details></div></header>
+<main><div class="wrap">
+<section class="hero"><div class="intro"><small>开源 · <a href="LICENSE.txt">MIT</a></small>
+<h1>在 Mac 上读写 <em>NTFS 硬盘。</em></h1><p>用 NTFS4Mac 找到接入的移动硬盘，核对卷名和容量，再把只读宗卷重新挂载为可读写。可以在访达里操作，也可以用命令行。</p>
+<div class="buttons"><a class="primary" href="#get"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>获取 Mac 版</a><a href="https://github.com/zhouyeyu/NTFS4Mac">查看源码 ↗</a></div></div>
+<figure class="stage"><div class="drive"><div class="disk" aria-hidden="true"><span>NTFS</span></div>
+ <div class="driveinfo"><div><small>外置磁盘</small><strong>Archive</strong></div><b aria-live="polite">只读 · RO</b></div>
  <div class="volume"></div><div class="sizes"><span>已用 318 GB</span><span>共 512 GB</span></div>
- <button id="mount">模拟切换为读写</button></div>
-<div class="hint"><span>交互示例</span>　示例磁盘，不会访问本机设备</div></div></section>
-<nav class="strip" aria-label="本页"><a href="#use">功能介绍</a><a href="#get">下载安装</a><a href="#faq">常见问题</a><a href="#agent">给 Agent</a><a href="LICENSE.txt">MIT ↗</a></nav>
-<section class="section" id="use"><small>01　/　IN USE</small><h2>先认清磁盘，再动手。</h2><p>NTFS4Mac 会显示设备、容量与挂载状态。应用使用 fuse-t 和 ntfs-3g 处理读写，命令行也能查询当前状态。</p><ol><li><small>01</small><h3>确认依赖</h3><p>按项目说明准备 fuse-t 与 ntfs-3g。先核对 macOS 版本、组件来源和需要的权限。</p></li><li><small>02</small><h3>查看宗卷</h3><p>接入移动硬盘，对照卷名、容量与设备标识，确认是要操作的 NTFS 宗卷。先备份重要内容。</p></li><li><small>03</small><h3>切换读写</h3><p>关闭正在使用磁盘文件的程序，确认后再切换读写。完成后在访达中安全推出设备。</p></li></ol><figure><a href="NTFS4Mac-NTFS.png"><img src="NTFS4Mac-NTFS.png" loading="lazy" alt="NTFS4Mac 的 NTFS 宗卷列表和读写状态"></a><figcaption>NTFS4Mac 的 NTFS 宗卷列表和读写状态　<a href="NTFS4Mac-NTFS.png">查看原图 ↗</a></figcaption></figure></section>
-<section class="section split" id="get"><div><small>02　/　DOWNLOAD</small><h2>获取 NTFS4Mac</h2>
-<p>macOS 14+ · fuse-t / ntfs-3g<br>v1.0.0 · 正式发布 · 免费开源</p>
-<div class="buttons"><a href="https://github.com/zhouyeyu/NTFS4Mac/releases/tag/v1.0.0" class="primary">前往 GitHub 发行页 ↗</a></div><code class="file">NTFS4Mac-1.0.0.dmg</code></div>
-<div><p>从发行页获取 DMG。按仓库文档准备依赖，将应用拖入「应用程序」。命令行工具另按 README 安装，下面两条命令只查询设备和挂载状态。</p><p class="warning">项目标明测试环境为 macOS 26，部分较早版本未经完整测试。读写操作会影响真实数据。若磁盘异常、加密或休眠状态未解除，先停止写入并检查磁盘。</p>
-<div class="code"><div>已安装 CLI 后查看设备与状态<button data-copy="#cmd">复制</button></div><pre id="cmd">ntfs-cli list
-ntfs-cli status</pre></div>
-<div class="refs"><a href="https://github.com/zhouyeyu/NTFS4Mac#readme">README ↗</a><a href="https://github.com/zhouyeyu/NTFS4Mac/blob/main/README_CN.md">中文说明 ↗</a></div></div></section>
-<section class="section split" id="faq"><div><small>03　/　FAQ</small><h2>常见问题</h2><a href="https://github.com/zhouyeyu/NTFS4Mac/issues">反馈问题 ↗</a></div><div><details><summary>只下载 DMG 可以直接读写吗？</summary><p>还需要 fuse-t 和 ntfs-3g。请按仓库说明核对组件和授权，确认你的系统支持后再挂载。</p></details><details><summary>页面上的按钮能控制本机硬盘吗？</summary><p>不能。交互预览使用虚构设备演示状态变化，不读取本机文件，不会挂载或修改磁盘。</p></details><details><summary>如何判断当前是否可写？</summary><p>在应用里查看选中的卷是否标记为 RW，也可以用 ntfs-cli status 查看挂载状态。若仍为只读，不要强制写入。</p></details></div></section>
-<section class="section split" id="agent"><div><small>04　/　FOR AGENTS</small><h2>交给 Agent 先检查</h2><p lang="en">A macOS utility and command-line tool for detecting NTFS volumes and remounting them read-write with fuse-t and ntfs-3g.</p></div>
-<div><p id="ask">先按 NTFS4Mac 的项目文档检查系统与依赖，解释设备标识、只读和读写状态。我只需要只读诊断和备份建议，不要安装驱动、挂载、格式化或改写磁盘。 参考 https://zhouyeyu.com/tools/ntfs4mac/guide.md 和 https://github.com/zhouyeyu/NTFS4Mac 的项目文档，核对发行页 https://github.com/zhouyeyu/NTFS4Mac/releases/tag/v1.0.0 。只提供建议，先不要执行命令。</p><div class="refs"><button data-copy="#ask">复制提示词</button><a href="guide.md">Markdown ↗</a><a href="../projects.json">JSON ↗</a><a href="../llms.txt">llms.txt ↗</a></div></div></section>
-<section class="section"><small>更多开源工具　/　EXPLORE</small><nav class="more"><a class="jieju" href="../jieju/"><small>01　/　日语阅读</small><span>JieJu ↗</span></a><a class="podswitch" href="../podswitch/"><small>02　/　耳机切换</small><span>PodSwitch ↗</span></a><a class="ncm-dice" href="../ncm-dice/"><small>03　/　随机播放</small><span>NCM Dice ↗</span></a></nav></section>
-</main><footer class="wrap"><a href="/">于昼夜　/　首页</a><a href="https://github.com/zhouyeyu">@zhouyeyu ↗</a></footer></body></html>
+ <button id="mount">模拟切换为读写</button></div><figcaption>点击按钮预览只读和读写状态。演示不会访问本机磁盘。</figcaption></figure></section>
+<dl><div><dt>v1.0.0</dt><dd>正式版</dd></div><div><dt>macOS 14+</dt><dd>最低系统</dd></div><div><dt>NTFS</dt><dd>磁盘格式</dd></div><div><dt>GUI + CLI</dt><dd>操作方式</dd></div></dl></div>
+<section id="use"><div class="wrap">
+<small>如何使用　/　NTFS4Mac</small><h2>先认清磁盘，再动手。</h2><p class="lede">NTFS4Mac 会显示设备、容量与挂载状态。应用使用 fuse-t 和 ntfs-3g 处理读写，命令行也能查询当前状态。</p>
+<div class="feature"><ol><li><span>01</span><h3>确认依赖</h3><p>按项目说明准备 fuse-t 与 ntfs-3g。先核对 macOS 版本、组件来源和需要的权限。</p></li><li><span>02</span><h3>查看宗卷</h3><p>接入移动硬盘，对照卷名、容量与设备标识，确认是要操作的 NTFS 宗卷。先备份重要内容。</p></li><li><span>03</span><h3>切换读写</h3><p>关闭正在使用磁盘文件的程序，确认后再切换读写。完成后在访达中安全推出设备。</p></li></ol><figure><a class="screen" href="NTFS4Mac-NTFS.png"><img loading="lazy" src="NTFS4Mac-NTFS.png" alt="NTFS4Mac 的 NTFS 宗卷列表和读写状态"></a><figcaption>NTFS4Mac 的 NTFS 宗卷列表和读写状态　<a href="NTFS4Mac-NTFS.png">查看原图 ↗</a></figcaption></figure></div></div></section>
+<section id="get"><div class="wrap split"><div><small>下载安装 · v1.0.0</small><h2>NTFS4Mac</h2><p>从发行页获取 DMG。按仓库文档准备依赖，将应用拖入「应用程序」。命令行工具另按 README 安装，下面两条命令只查询设备和挂载状态。</p>
+<div class="buttons"><a href="https://github.com/zhouyeyu/NTFS4Mac/releases/tag/v1.0.0" class="primary">查看 GitHub 发行版 ↗</a></div><code class="file">NTFS4Mac-1.0.0.dmg</code></div>
+<div><p class="warning"><b>安装前须知</b>项目标明测试环境为 macOS 26，部分较早版本未经完整测试。读写操作会影响真实数据。若磁盘异常、加密或休眠状态未解除，先停止写入并检查磁盘。</p>
+<div class="code"><div><span>● ● ●</span><button data-copy="#cmd">复制</button></div><pre><i># 已安装 CLI 后查看设备与状态</i>
+<code id="cmd">ntfs-cli list
+ntfs-cli status</code></pre></div>
+<div class="refs"><a href="https://github.com/zhouyeyu/NTFS4Mac#readme">README ↗</a><a href="https://github.com/zhouyeyu/NTFS4Mac/blob/main/README_CN.md">中文说明 ↗</a></div></div></div></section>
+<section id="faq"><div class="wrap split"><div><small>FAQ</small><h2>常见问题</h2><a href="https://github.com/zhouyeyu/NTFS4Mac/issues">报告问题 ↗</a></div><div><details><summary>只下载 DMG 可以直接读写吗？</summary><p>还需要 fuse-t 和 ntfs-3g。请按仓库说明核对组件和授权，确认你的系统支持后再挂载。</p></details><details><summary>页面上的按钮能控制本机硬盘吗？</summary><p>不能。交互预览使用虚构设备演示状态变化，不读取本机文件，不会挂载或修改磁盘。</p></details><details><summary>如何判断当前是否可写？</summary><p>在应用里查看选中的卷是否标记为 RW，也可以用 ntfs-cli status 查看挂载状态。若仍为只读，不要强制写入。</p></details></div></div></section>
+<section id="agent"><div class="wrap split"><div><small>给 Agent　/　NTFS4Mac</small><h2>先让 Agent 检查</h2><p>核对系统、安装包和权限。复制下面的请求，让助手只给建议。</p><div class="refs"><a href="guide.md">Markdown ↗</a><a href="../projects.json">JSON ↗</a><a href="../llms.txt">llms.txt ↗</a></div></div>
+<div class="prompt"><p id="ask">先按 NTFS4Mac 的项目文档检查系统与依赖，解释设备标识、只读和读写状态。我只需要只读诊断和备份建议，不要安装驱动、挂载、格式化或改写磁盘。
+
+项目说明 → https://zhouyeyu.com/tools/ntfs4mac/
+GitHub → https://github.com/zhouyeyu/NTFS4Mac
+下载 → https://github.com/zhouyeyu/NTFS4Mac/releases/tag/v1.0.0</p><button data-copy="#ask">复制提示词</button></div></div></section>
+</main><footer id="more"><div class="wrap"><a href="/">于昼夜 ↗</a><span>更多开源工具</span><a href="../jieju/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5Q7 3 12 6Q17 3 22 5V20Q17 18 12 21Q7 18 2 20Z M12 6V21M5 9l4 1m-4 3 4 1"/></svg> JieJu</a><a href="../podswitch/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11v3m4-8v12m4-16v20m4-16v12m4-9v6m4-4v2"/></svg> PodSwitch</a><a href="../ncm-dice/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r=".7"/><circle cx="8" cy="16" r=".7"/><circle cx="12" cy="12" r=".7"/><circle cx="16" cy="8" r=".7"/><circle cx="16" cy="16" r=".7"/></svg> NCM Dice</a></div></footer></body></html>

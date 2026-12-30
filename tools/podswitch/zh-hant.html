@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PodSwitch · 雙擊 Option 切換 AirPods 降噪與通透 | 于昼夜</title><meta name="description" content="PodSwitch 在 Mac 選單列裡。連按兩次任意一側的 Option 鍵，在 AirPods 通透和降噪模式之間切換，手不用離開鍵盤。">
+<link rel="canonical" href="https://zhouyeyu.com/tools/podswitch/zh-hant.html"><link rel="alternate" hreflang="zh-Hans" href="https://zhouyeyu.com/tools/podswitch/"><link rel="alternate" hreflang="zh-Hant" href="https://zhouyeyu.com/tools/podswitch/zh-hant.html"><link rel="alternate" hreflang="en" href="https://zhouyeyu.com/tools/podswitch/en.html"><link rel="alternate" hreflang="ja" href="https://zhouyeyu.com/tools/podswitch/ja.html"><link rel="alternate" hreflang="x-default" href="https://zhouyeyu.com/tools/podswitch/">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://zhouyeyu.com/tools/podswitch/zh-hant.html"><meta property="og:title" content="PodSwitch · 雙擊 Option 切換 AirPods 降噪與通透"><meta property="og:description" content="PodSwitch 在 Mac 選單列裡。連按兩次任意一側的 Option 鍵，在 AirPods 通透和降噪模式之間切換，手不用離開鍵盤。"><meta property="og:image" content="https://zhouyeyu.com/tools/podswitch/zh-hant-cover.png" >
+<meta name="theme-color" content="#14110f"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/sun.svg"><link rel="alternate" type="text/markdown" href="zh-hant-guide.md">
+<link rel="alternate" type="application/json" href="../projects.json" title="Open tools">
+<link rel="stylesheet" href="../assets/site.css?v=2"><script type="application/json" id="strings">{"demo": ["點按鍵帽，或在鍵盤上連按兩次 Option。這裡只模擬切換。", "通透模式", "降噪模式", "通透", "降噪", "模擬雙擊 Option"], "copied": "已複製 ✓", "selected": "已選中，請手動複製"}</script><script defer src="../assets/demo.js?v=2"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://zhouyeyu.com/tools/podswitch/#app",
+      "name": "PodSwitch",
+      "url": "https://zhouyeyu.com/tools/podswitch/zh-hant.html",
+      "description": "PodSwitch 在 Mac 選單列裡。連按兩次任意一側的 Option 鍵，在 AirPods 通透和降噪模式之間切換，手不用離開鍵盤。",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "author": {
+        "@type": "Person",
+        "name": "于昼夜",
+        "url": "https://zhouyeyu.com/",
+        "sameAs": "https://github.com/zhouyeyu"
+      },
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 13+ · Universal",
+      "softwareVersion": "1.1.0",
+      "releaseNotes": "https://github.com/zhouyeyu/PodSwitch/releases/tag/v1.1.0",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://github.com/zhouyeyu/PodSwitch/releases/tag/v1.1.0"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "PodSwitch",
+      "url": "https://zhouyeyu.com/tools/podswitch/zh-hant.html",
+      "description": "PodSwitch 在 Mac 選單列裡。連按兩次任意一側的 Option 鍵，在 AirPods 通透和降噪模式之間切換，手不用離開鍵盤。",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "author": {
+        "@type": "Person",
+        "name": "于昼夜",
+        "url": "https://zhouyeyu.com/",
+        "sameAs": "https://github.com/zhouyeyu"
+      },
+      "codeRepository": "https://github.com/zhouyeyu/PodSwitch",
+      "programmingLanguage": [
+        "Objective-C"
+      ],
+      "targetProduct": {
+        "@id": "https://zhouyeyu.com/tools/podswitch/#app"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "zh-Hant",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "如果耳機現在處於自適應模式呢？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在自適應或關閉狀態下，首次雙擊會切到降噪。每次切換都會先讀取裝置當前狀態。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "需要輔助功能權限嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "專案透過修飾鍵狀態和輸入事件計數識別雙擊，不讀取輸入的文字。專案說明寫明無需輔助功能或輸入監控權限。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "切換失敗時先檢查什麼？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先確認 AirPods 是當前音訊輸出，再檢查快捷鍵是否暫停，嘗試把間隔調到 500 毫秒。部分裝置不提供所需的屬性。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "于昼夜",
+          "item": "https://zhouyeyu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PodSwitch",
+          "item": "https://zhouyeyu.com/tools/podswitch/zh-hant.html"
+        }
+      ]
+    }
+  ]
+}</script></head>
+<body class="podswitch" id="top">
+<header><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11v3m4-8v12m4-16v20m4-16v12m4-9v6m4-4v2"/></svg>PodSwitch</a>
+<nav><a href="#use">用法</a><a href="#get">下載</a><a href="#faq">常見問題</a><a href="#agent">給 Agent</a><a href="#more">其他工具</a></nav><a class="source" href="https://github.com/zhouyeyu/PodSwitch">GitHub ↗</a>
+<details class="lang"><summary aria-label="語言"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>繁體中文</span>⌄</summary><div><a href="./" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="./zh-hant.html" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a><a href="./en.html" lang="en" hreflang="en">English</a><a href="./ja.html" lang="ja" hreflang="ja">日本語</a></div></details>
+<details class="menu"><summary aria-label="頁面導航"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><div><a href="#use">用法</a><a href="#get">下載</a><a href="#faq">常見問題</a><a href="#agent">給 Agent</a><a href="#more">其他工具</a></div></details></div></header>
+<main><div class="wrap">
+<section class="hero"><div class="intro"><small>開源 · <a href="LICENSE.txt">MIT</a></small>
+<h1>雙擊 Option， <em>切換耳機降噪。</em></h1><p>PodSwitch 在 Mac 選單列裡。連按兩次任意一側的 Option 鍵，在 AirPods 通透和降噪模式之間切換，手不用離開鍵盤。</p>
+<div class="buttons"><a class="primary" href="#get"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>取得 Mac 版</a><a href="https://github.com/zhouyeyu/PodSwitch">檢視原始碼 ↗</a></div></div>
+<figure class="stage"><div class="sound"><div class="wave" aria-hidden="true"><i style="--h:4%;--t:-0.0s"></i><i style="--h:9%;--t:-0.08s"></i><i style="--h:16%;--t:-0.16s"></i><i style="--h:26%;--t:-0.24s"></i><i style="--h:13%;--t:-0.32s"></i><i style="--h:9%;--t:-0.4s"></i><i style="--h:34%;--t:-0.48s"></i><i style="--h:50%;--t:-0.56s"></i><i style="--h:36%;--t:-0.64s"></i><i style="--h:14%;--t:-0.72s"></i><i style="--h:26%;--t:-0.8s"></i><i style="--h:43%;--t:-0.88s"></i><i style="--h:65%;--t:-0.96s"></i><i style="--h:53%;--t:-1.04s"></i><i style="--h:22%;--t:-1.12s"></i><i style="--h:10%;--t:-1.2s"></i><i style="--h:35%;--t:-1.28s"></i><i style="--h:63%;--t:-1.36s"></i><i style="--h:79%;--t:-1.44s"></i><i style="--h:56%;--t:-1.52s"></i><i style="--h:24%;--t:-1.6s"></i><i style="--h:18%;--t:-1.68s"></i><i style="--h:45%;--t:-1.76s"></i><i style="--h:82%;--t:-1.84s"></i><i style="--h:100%;--t:-1.92s"></i><i style="--h:82%;--t:-2.0s"></i><i style="--h:45%;--t:-2.08s"></i><i style="--h:18%;--t:-2.16s"></i><i style="--h:24%;--t:-2.24s"></i><i style="--h:56%;--t:-2.32s"></i><i style="--h:79%;--t:-2.4s"></i><i style="--h:63%;--t:-2.48s"></i><i style="--h:35%;--t:-2.56s"></i><i style="--h:10%;--t:-2.64s"></i><i style="--h:22%;--t:-2.72s"></i><i style="--h:53%;--t:-2.8000000000000003s"></i><i style="--h:65%;--t:-2.88s"></i><i style="--h:43%;--t:-2.96s"></i><i style="--h:26%;--t:-3.04s"></i><i style="--h:14%;--t:-3.12s"></i><i style="--h:36%;--t:-3.2s"></i><i style="--h:50%;--t:-3.2800000000000002s"></i><i style="--h:34%;--t:-3.36s"></i><i style="--h:9%;--t:-3.44s"></i><i style="--h:13%;--t:-3.52s"></i><i style="--h:26%;--t:-3.6s"></i><i style="--h:16%;--t:-3.68s"></i><i style="--h:9%;--t:-3.7600000000000002s"></i><i style="--h:4%;--t:-3.84s"></i></div>
+ <button class="key" aria-label="模擬雙擊 Option" id="option"><span>⌥</span>option</button>
+ <div class="status" aria-live="polite"><small>AIRPODS PRO</small><strong>通透模式</strong></div>
+ <div class="switch"><button aria-pressed="true">通透</button><button aria-pressed="false">降噪</button></div></div><figcaption>點按鍵帽，或在鍵盤上連按兩次 Option。這裡只模擬切換。</figcaption></figure></section>
+<dl><div><dt>v1.1.0</dt><dd>正式版</dd></div><div><dt>macOS 13+</dt><dd>最低系統</dd></div><div><dt>2 × ⌥</dt><dd>切換手勢</dd></div><div><dt>350 ms</dt><dd>預設雙擊間隔</dd></div></dl></div>
+<section id="use"><div class="wrap">
+<small>如何使用　/　PodSwitch</small><h2>手留在鍵盤上。</h2><p class="lede">同事過來講話，雙擊切換通透。談話結束，再按兩下回到降噪。你也可以暫停快捷鍵，繼續使用選單列。</p>
+<div class="feature"><ol><li><span>01</span><h3>接上耳機</h3><p>佩戴支援降噪和通透的 AirPods，並在 Mac 聲音設定中選為當前輸出。</p></li><li><span>02</span><h3>連按兩次</h3><p>按下並鬆開同一側 Option 鍵兩次。預設間隔 350 毫秒，也可以選擇 250 或 500 毫秒。</p></li><li><span>03</span><h3>隨時調整</h3><p>從選單列調整當前模式、啟動項和語言。隱藏選單圖示後，可從 Spotlight 或Finder再次開啟設定。</p></li></ol><figure><a class="screen" href="PodSwitch-settings-dark.png"><img loading="lazy" src="PodSwitch-settings-dark.png" alt="PodSwitch 的裝置、降噪和雙擊間隔設定"></a><figcaption>PodSwitch 的裝置、降噪和雙擊間隔設定　<a href="PodSwitch-settings-dark.png">檢視原圖 ↗</a></figcaption></figure></div></div></section>
+<section id="get"><div class="wrap split"><div><small>下載安裝 · v1.1.0</small><h2>PodSwitch</h2><p>下載通用 ZIP，解壓縮後將 PodSwitch 拖入「應用程式」。如果正在升級，先退出舊版。校驗檔案和 ZIP 放在同一目錄，再執行下方命令。</p>
+<div class="buttons"><a href="https://github.com/zhouyeyu/PodSwitch/releases/tag/v1.1.0" class="primary">檢視 GitHub 發行版 ↗</a></div><code class="file">PodSwitch-1.1.0-universal.zip</code></div>
+<div><p class="warning"><b>安裝前須知</b>使用臨時簽署，未經 Apple 公證。切換功能依賴未公開的 Core Audio 屬性，系統升級和耳機型號可能影響相容性。</p>
+<div class="code"><div><span>● ● ●</span><button data-copy="#cmd">複製</button></div><pre><i># 校驗下載包</i>
+<code id="cmd">shasum -a 256 -c PodSwitch-1.1.0-universal.zip.sha256</code></pre></div>
+<div class="refs"><a href="https://github.com/zhouyeyu/PodSwitch#readme">README ↗</a><a href="https://github.com/zhouyeyu/PodSwitch/blob/main/README.zh-Hans.md">中文說明 ↗</a><a href="https://github.com/zhouyeyu/PodSwitch/blob/main/docs/guide.md">使用指南 ↗</a></div></div></div></section>
+<section id="faq"><div class="wrap split"><div><small>FAQ</small><h2>常見問題</h2><a href="https://github.com/zhouyeyu/PodSwitch/issues">報告問題 ↗</a></div><div><details><summary>如果耳機現在處於自適應模式呢？</summary><p>在自適應或關閉狀態下，首次雙擊會切到降噪。每次切換都會先讀取裝置當前狀態。</p></details><details><summary>需要輔助功能權限嗎？</summary><p>專案透過修飾鍵狀態和輸入事件計數識別雙擊，不讀取輸入的文字。專案說明寫明無需輔助功能或輸入監控權限。</p></details><details><summary>切換失敗時先檢查什麼？</summary><p>先確認 AirPods 是當前音訊輸出，再檢查快捷鍵是否暫停，嘗試把間隔調到 500 毫秒。部分裝置不提供所需的屬性。</p></details></div></div></section>
+<section id="agent"><div class="wrap split"><div><small>給 Agent　/　PodSwitch</small><h2>先讓 Agent 檢查</h2><p>核對系統、安裝包和權限。複製下面的請求，讓助手只給建議。</p><div class="refs"><a href="zh-hant-guide.md">Markdown ↗</a><a href="../projects.json">JSON ↗</a><a href="../llms.txt">llms.txt ↗</a></div></div>
+<div class="prompt"><p id="ask">判斷我的 Mac 和耳機是否適合用 PodSwitch，解釋通用安裝包的校驗方式、應用簽名限制、預設輸出裝置與雙擊間隔。先給出操作步驟，不要替我改變裝置設定。
+
+專案說明 → https://zhouyeyu.com/tools/podswitch/zh-hant.html
+GitHub → https://github.com/zhouyeyu/PodSwitch
+下載 → https://github.com/zhouyeyu/PodSwitch/releases/tag/v1.1.0</p><button data-copy="#ask">複製提示詞</button></div></div></section>
+</main><footer id="more"><div class="wrap"><a href="/">于昼夜 ↗</a><span>更多開源工具</span><a href="../jieju/zh-hant.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5Q7 3 12 6Q17 3 22 5V20Q17 18 12 21Q7 18 2 20Z M12 6V21M5 9l4 1m-4 3 4 1"/></svg> JieJu</a><a href="../ncm-dice/zh-hant.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r=".7"/><circle cx="8" cy="16" r=".7"/><circle cx="12" cy="12" r=".7"/><circle cx="16" cy="8" r=".7"/><circle cx="16" cy="16" r=".7"/></svg> NCM Dice</a><a href="../ntfs4mac/zh-hant.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14L5 4h14l3 10v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Zm0 0h20M6 17h1m3 0h1"/></svg> NTFS4Mac</a></div></footer></body></html>

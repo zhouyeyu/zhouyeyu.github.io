@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PodSwitch · Switch AirPods listening modes with a double tap on Mac | 于昼夜</title><meta name="description" content="Double-tap either Option key to switch AirPods between Transparency and Noise Cancellation. PodSwitch lives in the Mac menu bar and reads the current mode before every switch.">
+<link rel="canonical" href="https://zhouyeyu.com/tools/podswitch/en.html"><link rel="alternate" hreflang="zh-Hans" href="https://zhouyeyu.com/tools/podswitch/"><link rel="alternate" hreflang="zh-Hant" href="https://zhouyeyu.com/tools/podswitch/zh-hant.html"><link rel="alternate" hreflang="en" href="https://zhouyeyu.com/tools/podswitch/en.html"><link rel="alternate" hreflang="ja" href="https://zhouyeyu.com/tools/podswitch/ja.html"><link rel="alternate" hreflang="x-default" href="https://zhouyeyu.com/tools/podswitch/">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://zhouyeyu.com/tools/podswitch/en.html"><meta property="og:title" content="PodSwitch · Switch AirPods listening modes with a double tap on Mac"><meta property="og:description" content="Double-tap either Option key to switch AirPods between Transparency and Noise Cancellation. PodSwitch lives in the Mac menu bar and reads the current mode before every switch."><meta property="og:image" content="https://zhouyeyu.com/tools/podswitch/en-cover.png" >
+<meta name="theme-color" content="#14110f"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/sun.svg"><link rel="alternate" type="text/markdown" href="en-guide.md">
+<link rel="alternate" type="application/json" href="../projects.json" title="Open tools">
+<link rel="stylesheet" href="../assets/site.css?v=2"><script type="application/json" id="strings">{"demo": ["Click the keycap or double-tap Option. This demo leaves your AirPods alone.", "Transparency", "Noise Cancellation", "Transparency", "Cancellation", "Simulate a double tap of Option"], "copied": "Copied ✓", "selected": "Selected. Copy manually."}</script><script defer src="../assets/demo.js?v=2"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://zhouyeyu.com/tools/podswitch/#app",
+      "name": "PodSwitch",
+      "url": "https://zhouyeyu.com/tools/podswitch/en.html",
+      "description": "Double-tap either Option key to switch AirPods between Transparency and Noise Cancellation. PodSwitch lives in the Mac menu bar and reads the current mode before every switch.",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "author": {
+        "@type": "Person",
+        "name": "于昼夜",
+        "url": "https://zhouyeyu.com/",
+        "sameAs": "https://github.com/zhouyeyu"
+      },
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 13+ · Universal",
+      "softwareVersion": "1.1.0",
+      "releaseNotes": "https://github.com/zhouyeyu/PodSwitch/releases/tag/v1.1.0",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://github.com/zhouyeyu/PodSwitch/releases/tag/v1.1.0"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "PodSwitch",
+      "url": "https://zhouyeyu.com/tools/podswitch/en.html",
+      "description": "Double-tap either Option key to switch AirPods between Transparency and Noise Cancellation. PodSwitch lives in the Mac menu bar and reads the current mode before every switch.",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "author": {
+        "@type": "Person",
+        "name": "于昼夜",
+        "url": "https://zhouyeyu.com/",
+        "sameAs": "https://github.com/zhouyeyu"
+      },
+      "codeRepository": "https://github.com/zhouyeyu/PodSwitch",
+      "programmingLanguage": [
+        "Objective-C"
+      ],
+      "targetProduct": {
+        "@id": "https://zhouyeyu.com/tools/podswitch/#app"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What if Adaptive Audio is on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From Adaptive or Off, the first shortcut selects Noise Cancellation. PodSwitch reads the current mode every time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it need Accessibility access?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The project detects modifier state and event counts without reading the text you type. It requires neither Accessibility nor Input Monitoring according to its documentation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if nothing changes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the output device and confirm the shortcut is active. Try a 500 ms interval. Some devices lack the required audio properties."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "于昼夜",
+          "item": "https://zhouyeyu.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PodSwitch",
+          "item": "https://zhouyeyu.com/tools/podswitch/en.html"
+        }
+      ]
+    }
+  ]
+}</script></head>
+<body class="podswitch" id="top">
+<header><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11v3m4-8v12m4-16v20m4-16v12m4-9v6m4-4v2"/></svg>PodSwitch</a>
+<nav><a href="#use">How it works</a><a href="#get">Download</a><a href="#faq">FAQ</a><a href="#agent">For agents</a><a href="#more">More tools</a></nav><a class="source" href="https://github.com/zhouyeyu/PodSwitch">GitHub ↗</a>
+<details class="lang"><summary aria-label="Language"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>English</span>⌄</summary><div><a href="./" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="./zh-hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="./en.html" lang="en" hreflang="en" aria-current="page">English</a><a href="./ja.html" lang="ja" hreflang="ja">日本語</a></div></details>
+<details class="menu"><summary aria-label="Page navigation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><div><a href="#use">How it works</a><a href="#get">Download</a><a href="#faq">FAQ</a><a href="#agent">For agents</a><a href="#more">More tools</a></div></details></div></header>
+<main><div class="wrap">
+<section class="hero"><div class="intro"><small>Open source · <a href="LICENSE.txt">MIT</a></small>
+<h1>Two taps to <em>quiet the room.</em></h1><p>Double-tap either Option key to switch AirPods between Transparency and Noise Cancellation. PodSwitch lives in the Mac menu bar and reads the current mode before every switch.</p>
+<div class="buttons"><a class="primary" href="#get"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Get the Mac app</a><a href="https://github.com/zhouyeyu/PodSwitch">View source ↗</a></div></div>
+<figure class="stage"><div class="sound"><div class="wave" aria-hidden="true"><i style="--h:4%;--t:-0.0s"></i><i style="--h:9%;--t:-0.08s"></i><i style="--h:16%;--t:-0.16s"></i><i style="--h:26%;--t:-0.24s"></i><i style="--h:13%;--t:-0.32s"></i><i style="--h:9%;--t:-0.4s"></i><i style="--h:34%;--t:-0.48s"></i><i style="--h:50%;--t:-0.56s"></i><i style="--h:36%;--t:-0.64s"></i><i style="--h:14%;--t:-0.72s"></i><i style="--h:26%;--t:-0.8s"></i><i style="--h:43%;--t:-0.88s"></i><i style="--h:65%;--t:-0.96s"></i><i style="--h:53%;--t:-1.04s"></i><i style="--h:22%;--t:-1.12s"></i><i style="--h:10%;--t:-1.2s"></i><i style="--h:35%;--t:-1.28s"></i><i style="--h:63%;--t:-1.36s"></i><i style="--h:79%;--t:-1.44s"></i><i style="--h:56%;--t:-1.52s"></i><i style="--h:24%;--t:-1.6s"></i><i style="--h:18%;--t:-1.68s"></i><i style="--h:45%;--t:-1.76s"></i><i style="--h:82%;--t:-1.84s"></i><i style="--h:100%;--t:-1.92s"></i><i style="--h:82%;--t:-2.0s"></i><i style="--h:45%;--t:-2.08s"></i><i style="--h:18%;--t:-2.16s"></i><i style="--h:24%;--t:-2.24s"></i><i style="--h:56%;--t:-2.32s"></i><i style="--h:79%;--t:-2.4s"></i><i style="--h:63%;--t:-2.48s"></i><i style="--h:35%;--t:-2.56s"></i><i style="--h:10%;--t:-2.64s"></i><i style="--h:22%;--t:-2.72s"></i><i style="--h:53%;--t:-2.8000000000000003s"></i><i style="--h:65%;--t:-2.88s"></i><i style="--h:43%;--t:-2.96s"></i><i style="--h:26%;--t:-3.04s"></i><i style="--h:14%;--t:-3.12s"></i><i style="--h:36%;--t:-3.2s"></i><i style="--h:50%;--t:-3.2800000000000002s"></i><i style="--h:34%;--t:-3.36s"></i><i style="--h:9%;--t:-3.44s"></i><i style="--h:13%;--t:-3.52s"></i><i style="--h:26%;--t:-3.6s"></i><i style="--h:16%;--t:-3.68s"></i><i style="--h:9%;--t:-3.7600000000000002s"></i><i style="--h:4%;--t:-3.84s"></i></div>
+ <button class="key" aria-label="Simulate a double tap of Option" id="option"><span>⌥</span>option</button>
+ <div class="status" aria-live="polite"><small>AIRPODS PRO</small><strong>Transparency</strong></div>
+ <div class="switch"><button aria-pressed="true">Transparency</button><button aria-pressed="false">Cancellation</button></div></div><figcaption>Click the keycap or double-tap Option. This demo leaves your AirPods alone.</figcaption></figure></section>
+<dl><div><dt>v1.1.0</dt><dd>Stable release</dd></div><div><dt>macOS 13+</dt><dd>Requires</dd></div><div><dt>2 × ⌥</dt><dd>Shortcut</dd></div><div><dt>350 ms</dt><dd>Default interval</dd></div></dl></div>
+<section id="use"><div class="wrap">
+<small>How it works　/　PodSwitch</small><h2>Keep your hands on the keyboard</h2><p class="lede">Hear a colleague, then go back to focusing. You can pause the shortcut and still switch modes from the menu bar.</p>
+<div class="feature"><ol><li><span>01</span><h3>Connect AirPods</h3><p>Wear a pair that supports both modes. Choose them as your Mac’s current sound output.</p></li><li><span>02</span><h3>Tap twice</h3><p>Press and release the same Option key twice. The default window is 350 ms. Choose 250 or 500 ms if you prefer.</p></li><li><span>03</span><h3>Make it yours</h3><p>Adjust the mode, login item or language in the menu bar. If you hide the icon, reopen settings from Spotlight or Finder.</p></li></ol><figure><a class="screen" href="PodSwitch-settings-dark.png"><img loading="lazy" src="PodSwitch-settings-dark.png" alt="PodSwitch settings for output device, listening mode and shortcut timing"></a><figcaption>PodSwitch settings for output device, listening mode and shortcut timing　<a href="PodSwitch-settings-dark.png">Full image ↗</a></figcaption></figure></div></div></section>
+<section id="get"><div class="wrap split"><div><small>Download · v1.1.0</small><h2>PodSwitch</h2><p>Download the universal ZIP for Intel and Apple silicon. Quit any older copy, unzip and drag PodSwitch to Applications. Place the ZIP and its checksum together before running the command.</p>
+<div class="buttons"><a href="https://github.com/zhouyeyu/PodSwitch/releases/tag/v1.1.0" class="primary">View GitHub release ↗</a></div><code class="file">PodSwitch-1.1.0-universal.zip</code></div>
+<div><p class="warning"><b>Before you install</b>The app is ad hoc signed and has no Apple notarization. It relies on undocumented Core Audio properties that may vary across devices and macOS versions.</p>
+<div class="code"><div><span>● ● ●</span><button data-copy="#cmd">Copy</button></div><pre><i># Verify the ZIP</i>
+<code id="cmd">shasum -a 256 -c PodSwitch-1.1.0-universal.zip.sha256</code></pre></div>
+<div class="refs"><a href="https://github.com/zhouyeyu/PodSwitch#readme">README ↗</a><a href="https://github.com/zhouyeyu/PodSwitch/blob/main/README.zh-Hans.md">Chinese README ↗</a><a href="https://github.com/zhouyeyu/PodSwitch/blob/main/docs/guide.md">User guide ↗</a></div></div></div></section>
+<section id="faq"><div class="wrap split"><div><small>FAQ</small><h2>Common questions</h2><a href="https://github.com/zhouyeyu/PodSwitch/issues">Report an issue ↗</a></div><div><details><summary>What if Adaptive Audio is on?</summary><p>From Adaptive or Off, the first shortcut selects Noise Cancellation. PodSwitch reads the current mode every time.</p></details><details><summary>Does it need Accessibility access?</summary><p>The project detects modifier state and event counts without reading the text you type. It requires neither Accessibility nor Input Monitoring according to its documentation.</p></details><details><summary>What if nothing changes?</summary><p>Check the output device and confirm the shortcut is active. Try a 500 ms interval. Some devices lack the required audio properties.</p></details></div></div></section>
+<section id="agent"><div class="wrap split"><div><small>For agents　/　PodSwitch</small><h2>Ask an agent to check</h2><p>Copy this request to check your system, downloads and permissions before making changes.</p><div class="refs"><a href="en-guide.md">Markdown ↗</a><a href="../projects.json">JSON ↗</a><a href="../llms.txt">llms.txt ↗</a></div></div>
+<div class="prompt"><p id="ask">Check my Mac and AirPods for PodSwitch compatibility. Explain how to verify the universal ZIP, signing limits, audio output selection and shortcut timing. Leave my settings unchanged.
+
+Documentation → https://zhouyeyu.com/tools/podswitch/en.html
+GitHub → https://github.com/zhouyeyu/PodSwitch
+Download → https://github.com/zhouyeyu/PodSwitch/releases/tag/v1.1.0</p><button data-copy="#ask">Copy prompt</button></div></div></section>
+</main><footer id="more"><div class="wrap"><a href="/">于昼夜 ↗</a><span>More open-source tools</span><a href="../jieju/en.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5Q7 3 12 6Q17 3 22 5V20Q17 18 12 21Q7 18 2 20Z M12 6V21M5 9l4 1m-4 3 4 1"/></svg> JieJu</a><a href="../ncm-dice/en.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r=".7"/><circle cx="8" cy="16" r=".7"/><circle cx="12" cy="12" r=".7"/><circle cx="16" cy="8" r=".7"/><circle cx="16" cy="16" r=".7"/></svg> NCM Dice</a><a href="../ntfs4mac/en.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14L5 4h14l3 10v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Zm0 0h20M6 17h1m3 0h1"/></svg> NTFS4Mac</a></div></footer></body></html>
