@@ -1,0 +1,12 @@
+# ZAO
+
+> Put one short reminder on your Lock Screen and Dynamic Island. Type a phrase or pick an emoji, then schedule different messages for different times of day. Keep your focus in view at work or put a water break on the screen after lunch. Dynamic Island requires a compatible iPhone.
+
+## Guides
+- [Lock Screen Reminder Preview for iPhone](https://zhouyeyu.com/apps/zao/lock-screen-reminder.html)
+- [iPhone 锁屏提醒文字预览](https://zhouyeyu.com/apps/zao/lock-screen-reminder-zh-hans.html)
+- [iPhone 鎖定畫面提醒文字預覽](https://zhouyeyu.com/apps/zao/lock-screen-reminder-zh-hant.html)
+- [iPhoneのロック画面リマインダーをプレビュー](https://zhouyeyu.com/apps/zao/lock-screen-reminder-ja.html)
+
+## Download
+- [App Store](https://apps.apple.com/app/id6760875728)

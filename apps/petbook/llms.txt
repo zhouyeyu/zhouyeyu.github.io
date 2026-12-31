@@ -1,0 +1,12 @@
+# PetBook
+
+> Give each pet a photo journal. Pair a photo or Live Photo with a note, then press and hold to replay the moment. Track weight, meals, vaccinations and deworming by date. Add a widget to see a favorite photo and your days together.
+
+## Guides
+- [Pet Weight Change Calculator](https://zhouyeyu.com/apps/petbook/pet-weight.html)
+- [猫狗体重变化计算器](https://zhouyeyu.com/apps/petbook/pet-weight-zh-hans.html)
+- [貓狗體重變化計算機](https://zhouyeyu.com/apps/petbook/pet-weight-zh-hant.html)
+- [犬と猫の体重変化計算ツール](https://zhouyeyu.com/apps/petbook/pet-weight-ja.html)
+
+## Download
+- [App Store](https://apps.apple.com/app/id6763690838)

@@ -1,0 +1,12 @@
+# FilmAll
+
+> Set the ISO and aperture to get a shutter speed before you shoot. Log your camera, lens and exposure for each frame. When the film comes back, preview the negatives and match the scans to your notes, roll by roll.
+
+## Guides
+- [Sunny 16 Calculator for Film Cameras](https://zhouyeyu.com/apps/filmall/sunny-16.html)
+- [阳光十六法则快门计算器](https://zhouyeyu.com/apps/filmall/sunny-16-zh-hans.html)
+- [陽光十六法則快門計算機](https://zhouyeyu.com/apps/filmall/sunny-16-zh-hant.html)
+- [サニー16の法則とシャッター速度計算](https://zhouyeyu.com/apps/filmall/sunny-16-ja.html)
+
+## Download
+- [App Store](https://apps.apple.com/app/id6760891247)

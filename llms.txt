@@ -14,3 +14,10 @@
 - [Project data](https://zhouyeyu.com/tools/projects.json)
 - [Detailed guides](https://zhouyeyu.com/tools/llms-full.txt)
 - [Blog](https://zhouyeyu.com/)
+
+## [Free web tools](https://zhouyeyu.com/apps/)
+
+- [Sunny 16 Calculator for Film Cameras](https://zhouyeyu.com/apps/filmall/sunny-16.html) · [阳光十六法则快门计算器](https://zhouyeyu.com/apps/filmall/sunny-16-zh-hans.html)
+- [Pet Weight Change Calculator](https://zhouyeyu.com/apps/petbook/pet-weight.html) · [猫狗体重变化计算器](https://zhouyeyu.com/apps/petbook/pet-weight-zh-hans.html)
+- [Lock Screen Reminder Preview for iPhone](https://zhouyeyu.com/apps/zao/lock-screen-reminder.html) · [iPhone 锁屏提醒文字预览](https://zhouyeyu.com/apps/zao/lock-screen-reminder-zh-hans.html)
+- [Video to Live Photo Guide & Key Photo Preview](https://zhouyeyu.com/apps/loglive/video-to-live-photo.html) · [视频转实况照片教程与封面预览](https://zhouyeyu.com/apps/loglive/video-to-live-photo-zh-hans.html)

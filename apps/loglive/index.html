@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Log 实况 - 视频转实况照片 · 导入 LUT 调色、选封面和批量剪辑</title>
+<meta name="description" content="从一段视频里挑出想留住的瞬间。导入 Apple Log 或普通视频，选好 LUT，拖动时间轴决定画面从哪里开始、哪一帧做封面。保存到「照片」后，长按就能回放这段实况。">
+<link rel="canonical" href="https://yuzhouye.top/loglive/">
+<meta property="og:title" content="Log 实况 - 视频转实况照片 · 导入 LUT 调色、选封面和批量剪辑">
+<meta property="og:description" content="从一段视频里挑出想留住的瞬间。导入 Apple Log 或普通视频，选好 LUT，拖动时间轴决定画面从哪里开始、哪一帧做封面。保存到「照片」后，长按就能回放这段实况。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuzhouye.top/loglive/">
+
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --panel: #131317;
+      --surface: #1b1b21;
+      --border: rgba(255, 255, 255, 0.11);
+      --accent: #f7b93e;
+      --accent-soft: rgba(247, 185, 62, 0.14);
+      --text: #f5f5f7;
+      --text-2: #b4b4bc;
+      --text-3: #86868f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand img { width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--border); }
+    .brand-title { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 11px; letter-spacing: 0.16em; color: var(--text-3); text-transform: uppercase; }
+    .nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav a, .lang-btn {
+      font-size: 13px; font-weight: 600; color: var(--text-2); text-decoration: none;
+      padding: 7px 13px; border-radius: 999px; background: var(--surface);
+      border: 1px solid var(--border); cursor: pointer;
+    }
+    .nav a:hover, .lang-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.22); }
+    .lang-btn { color: var(--accent); background: var(--accent-soft); border-color: rgba(247,185,62,0.3); }
+    .hero {
+      margin-top: 34px; padding: 34px 28px; border-radius: 22px;
+      background: radial-gradient(circle at top right, rgba(247, 185, 62, 0.14), transparent 52%), var(--panel);
+      border: 1px solid var(--border);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid rgba(247,185,62,0.3);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(28px, 5vw, 38px); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .lead { font-size: 16px; color: var(--text-2); max-width: 620px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px; margin-top: 26px;
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px;
+    }
+    .card h3 { font-size: 15px; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 13.5px; color: var(--text-2); }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #09090b; font-weight: 700; font-size: 14px;
+      padding: 11px 20px; border-radius: 999px; text-decoration: none;
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); color: var(--text); font-weight: 600; font-size: 14px;
+      padding: 11px 20px; border-radius: 999px; text-decoration: none; border: 1px solid var(--border);
+    }
+    footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--text-3);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    footer a { color: var(--text-2); text-decoration: none; }
+    [data-lang="en"] .zh { display: none; }
+    [data-lang="zh"] .en { display: none; }
+  </style>
+</head>
+<body data-lang="zh">
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">
+        <img src="icon.png" alt="LogLive Icon" />
+        <div>
+          <div class="brand-title"><span class="zh">Log 实况</span><span class="en">LogLive</span></div>
+          <div class="brand-sub">Apple Log · 3D LUT · Live Photo</div>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="https://yuzhouye.top/loglive/support.html"><span class="zh">技术支持</span><span class="en">Support</span></a>
+        <a href="https://yuzhouye.top/loglive/privacy.html"><span class="zh">隐私政策</span><span class="en">Privacy</span></a>
+        <button class="lang-btn" id="langToggle" type="button">EN / 中文</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill">iOS 17+ · iPhone &amp; iPad · 100% On-Device</div>
+      <h1>
+        <span class="zh">Apple Log 批量套 LUT，<br/>选好封面，导出实况照片</span>
+        <span class="en">Grade Apple Log with 3D LUTs,<br/>Choose a Frame and Export Live Photos</span>
+      </h1>
+      <p class="lead">
+        <span class="zh">Log 实况（LogLive）专为 iPhone Pro 拍摄 Apple Log 的创作者打造。支持自定义 .cube LUT 批量调色、独立构图裁剪、封面帧精调与原生实况照片导出——全程本机 16-bit 管线离线处理，零云端上传。</span>
+        <span class="en">LogLive is built for iPhone Pro creators shooting Apple Log. Import custom .cube 3D LUTs, batch-grade clips with independent framing and trims, choose exact cover frames, and export native Apple Live Photos—100% offline on your device.</span>
+      </p>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 24px;font-size:15px;text-decoration:underline;text-underline-offset:5px;color:#f6d7ab"><a href="video-to-live-photo-zh-hans.html" lang="zh-Hans" style="color:inherit">视频转实况照片教程与封面预览 ↗</a><a href="video-to-live-photo.html" lang="en" style="color:inherit">English</a><a href="video-to-live-photo-zh-hant.html" lang="zh-Hant" style="color:inherit">繁體</a><a href="video-to-live-photo-ja.html" lang="ja" style="color:inherit">日本語</a></div><div class="cta-row">
+        <a class="btn-primary" href="https://yuzhouye.top/loglive/support.html"><span class="zh">使用指南与支持</span><span class="en">Support &amp; FAQ</span></a>
+        <a class="btn-secondary" href="https://yuzhouye.top/loglive/privacy.html"><span class="zh">查看隐私政策</span><span class="en">Privacy Policy</span></a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3><span class="zh">16-bit Log 直通 3D LUT</span><span class="en">16-bit Apple Log 3D LUT Pipeline</span></h3>
+        <p><span class="zh">支持 17 / 33 / 65 点标准 .cube 文件导入、收藏置顶、强度微调与实时 RGB 直方图监看。</span><span class="en">Import 17 / 33 / 65-point .cube LUTs, pin favorites, fine-tune intensity, and monitor live RGB histograms.</span></p>
+      </div>
+      <div class="card">
+        <h3><span class="zh">导出原生实况照片</span><span class="en">Native Live Photos · Zero Clutter</span></h3>
+        <p><span class="zh">自定义 3 秒动态片段与静态封面帧，导出后相册直接新增原生实况照片，0 条多余视频，保留原片。</span><span class="en">Pick your 3-second motion range and exact cover frame. Adds native Live Photos straight to Photos with zero extra videos.</span></p>
+      </div>
+      <div class="card">
+        <h3><span class="zh">批量调色，独立构图</span><span class="en">Batch Grade, Independent Framing</span></h3>
+        <p><span class="zh">统一套用 LUT 与调色参数，同时每条视频独立保留裁剪比例、双指缩放与时间片段，支持多段合并导出。</span><span class="en">Apply one LUT across a whole shoot while preserving per-clip aspect ratios, zoom, trims, and optional montage merging.</span></p>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 LogLive / Log 实况 · yuzhouye.top</div>
+      <div>
+        <a href="https://yuzhouye.top/loglive/support.html"><span class="zh">技术支持</span><span class="en">Support</span></a> ·
+        <a href="https://yuzhouye.top/loglive/privacy.html"><span class="zh">隐私政策</span><span class="en">Privacy Policy</span></a>
+      </div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      let saved; try { saved = localStorage.getItem('loglive_lang'); } catch {}
+      const auto = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+      document.body.dataset.lang = ['en','zh'].includes(saved) ? saved : auto;
+      document.documentElement.lang = document.body.dataset.lang === 'zh' ? 'zh-CN' : 'en';
+      document.getElementById('langToggle').addEventListener('click', function () {
+        const next = document.body.dataset.lang === 'zh' ? 'en' : 'zh';
+        document.body.dataset.lang = next;
+        document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
+        try { localStorage.setItem('loglive_lang', next); } catch {}
+      });
+    })();
+  </script>
+</body>
+</html>

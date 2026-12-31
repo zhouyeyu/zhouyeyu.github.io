@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>宠记 PetBook 宠物相册 · 猫狗成长日记、体重曲线和疫苗记录</title>
+<meta name="description" content="给每只宠物建一本相册。把照片、实况照片和留言放在一起，长按就能重温那几秒。按日期记录体重、饮食、疫苗和驱虫情况，还能在小组件上看到照片和相伴天数。">
+<link rel="canonical" href="https://petbook.yuzhouye.top/">
+<meta property="og:title" content="宠记 PetBook 宠物相册 · 猫狗成长日记、体重曲线和疫苗记录">
+<meta property="og:description" content="给每只宠物建一本相册。把照片、实况照片和留言放在一起，长按就能重温那几秒。按日期记录体重、饮食、疫苗和驱虫情况，还能在小组件上看到照片和相伴天数。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://petbook.yuzhouye.top/">
+<meta name="apple-itunes-app" content="app-id=6763690838">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pet: {
+              50: '#FFF1F5', 100: '#FFE4EC', 200: '#FFCCD9', 300: '#FFA3BF', 400: '#FF709D',
+              500: '#F0477A', 600: '#D62B5D', 700: '#B4214C', 800: '#961E44', 900: '#7D1C3E'
+            },
+            dark: {
+              50: '#F6F6F6', 100: '#E7E7E7', 200: '#D1D1D1', 300: '#B0B0B0', 400: '#888888',
+              500: '#6D6D6D', 600: '#5D5D5D', 700: '#4F4F4F', 800: '#3D3D3D', 900: '#1A1A1A'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .hero-bg {
+      background: linear-gradient(160deg, #1A1A1A 0%, #2D1A24 40%, #3D1A2A 70%, #1A1A1A 100%);
+    }
+    .feature-icon {
+      width: 56px; height: 56px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .float-y { animation: floatY 3.5s ease-in-out infinite; }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .fade-up {
+      opacity: 0; transform: translateY(30px);
+      transition: all 0.6s ease-out;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .phone-frame {
+      width: 260px; height: 520px;
+      background: #111; border-radius: 44px; border: 3px solid #333;
+      position: relative; overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+    }
+    .phone-screen {
+      width: 100%; height: 100%;
+      background: linear-gradient(180deg, #2a1a22 0%, #1a1a1a 100%);
+      display: flex; flex-direction: column; align-items: center;
+      padding: 56px 16px 24px;
+    }
+    .phone-notch {
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+      width: 100px; height: 28px;
+      background: #000; border-radius: 16px; z-index: 10;
+    }
+    .pet-card {
+      width: 100%; background: rgba(255,255,255,0.06); border-radius: 16px;
+      padding: 12px; margin-bottom: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .paw-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath fill='%23ffffff' fill-opacity='0.03' d='M30 20c-2 0-3.5 1.5-3.5 3.5S28 27 30 27s3.5-1.5 3.5-3.5S32 20 30 20zm-8 6c-1.5 0-2.5 1-2.5 2.5s1 2.5 2.5 2.5 2.5-1 2.5-2.5-1-2.5-2.5-2.5zm16 0c-1.5 0-2.5 1-2.5 2.5s1 2.5 2.5 2.5 2.5-1 2.5-2.5-1-2.5-2.5-2.5zm-8 4c-3 0-5.5 2.5-5.5 5.5s2.5 5.5 5.5 5.5 5.5-2.5 5.5-5.5-2.5-5.5-5.5-5.5z'/%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body class="bg-dark-900 min-h-screen text-white paw-pattern">
+  <!-- 导航栏 -->
+  <nav class="fixed top-0 w-full z-50 bg-dark-900/80 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-gradient-to-br from-pet-400 to-pet-600 rounded-xl flex items-center justify-center shadow-md">
+          <span class="material-icons text-white text-xl">pets</span>
+        </div>
+        <span class="font-display font-bold text-xl text-white">PetBook</span>
+      </div>
+      <div class="flex items-center gap-6 text-sm text-gray-400">
+        <a href="#features" class="hover:text-pet-400 transition-colors">功能</a>
+        <a href="#pets" class="hover:text-pet-400 transition-colors">宠物</a>
+        <a href="#download" class="hover:text-pet-400 transition-colors">下载</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-bg min-h-screen flex items-center pt-20 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-pet-500 rounded-full blur-[128px]"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-pet-400 rounded-full blur-[96px]"></div>
+    </div>
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center relative z-10">
+      <div class="animate__animated animate__fadeInLeft">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-white/5 border border-white/10 text-pet-400 rounded-full text-sm font-medium mb-6">
+          <span class="material-icons text-sm">favorite</span>
+          宠物记录应用
+        </div>
+        <h1 class="font-display text-5xl md:text-6xl font-bold text-white mb-4 leading-tight">
+          Pet<span class="text-pet-400">Book</span>
+        </h1>
+        <p class="text-2xl text-gray-300 mb-2 font-display">
+          记录爱宠的美好时光
+        </p>
+        <p class="text-lg text-gray-500 mb-8 leading-relaxed max-w-lg">
+          为宠物主人打造的专属应用。记录照片、追踪健康、管理档案，让你的毛孩子拥有完整的成长日记。
+        </p>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 24px;font-size:15px;text-decoration:underline;text-underline-offset:5px;color:#f6d7ab"><a href="pet-weight-zh-hans.html" lang="zh-Hans" style="color:inherit">猫狗体重变化计算器 ↗</a><a href="pet-weight.html" lang="en" style="color:inherit">English</a><a href="pet-weight-zh-hant.html" lang="zh-Hant" style="color:inherit">繁體</a><a href="pet-weight-ja.html" lang="ja" style="color:inherit">日本語</a></div><div class="flex flex-wrap gap-4">
+          <a href="https://apps.apple.com/app/id6763690838" class="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-dark-900 rounded-2xl text-base font-semibold hover:bg-gray-100 transition-all hover:scale-105 shadow-lg">
+            <span class="material-icons text-xl">apple</span>
+            App Store 下载
+          </a>
+          <a href="#features" class="inline-flex items-center gap-2 px-8 py-3.5 border border-white/20 text-gray-300 rounded-2xl text-base font-medium hover:border-pet-400/50 hover:text-pet-400 transition-all">
+            了解更多
+            <span class="material-icons text-xl">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+      <div class="flex justify-center animate__animated animate__fadeInRight">
+        <div class="float-y">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div style="color: #888; font-size: 12px; margin-bottom: 8px; align-self: flex-start; margin-left: 4px;">我的宠物</div>
+              <div class="pet-card">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #FF709D, #F0477A); display: flex; align-items: center; justify-content: center;">
+                    <span class="material-icons text-white">pets</span>
+                  </div>
+                  <div>
+                    <div style="color: #fff; font-weight: 600; font-size: 14px;">小橘</div>
+                    <div style="color: #888; font-size: 11px;">橘猫 · 2岁</div>
+                  </div>
+                </div>
+              </div>
+              <div class="pet-card">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <div style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #FFA3BF, #FF709D); display: flex; align-items: center; justify-content: center;">
+                    <span class="material-icons text-white">pets</span>
+                  </div>
+                  <div>
+                    <div style="color: #fff; font-weight: 600; font-size: 14px;">豆豆</div>
+                    <div style="color: #888; font-size: 11px;">柴犬 · 1岁</div>
+                  </div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px; margin-top: auto; width: 100%;">
+                <div style="flex: 1; background: rgba(255,112,157,0.15); border-radius: 12px; padding: 12px; text-align: center;">
+                  <div style="color: #FF709D; font-size: 18px; font-weight: 700;">128</div>
+                  <div style="color: #888; font-size: 10px;">照片</div>
+                </div>
+                <div style="flex: 1; background: rgba(255,112,157,0.15); border-radius: 12px; padding: 12px; text-align: center;">
+                  <div style="color: #FF709D; font-size: 18px; font-weight: 700;">45</div>
+                  <div style="color: #888; font-size: 10px;">记录</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能特性 -->
+  <section id="features" class="py-24 bg-dark-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16 fade-up">
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-4">为爱宠而生</h2>
+        <p class="text-gray-500 text-lg">每一个瞬间都值得被记录</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 照片相册 -->
+        <div class="bg-white/[0.03] rounded-3xl p-8 border border-white/[0.06] hover:border-pet-500/30 hover:bg-white/[0.05] transition-all duration-300 fade-up">
+          <div class="feature-icon bg-gradient-to-br from-pet-400 to-pet-600 mb-6 shadow-lg">
+            <span class="material-icons text-white text-2xl">photo_library</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">照片相册</h3>
+          <p class="text-gray-400 leading-relaxed">为每张照片添加专属留言，记录当时的心情。支持 Live Photo，翻转卡片查看留言，锁定后永久保存。</p>
+        </div>
+        <!-- 健康追踪 -->
+        <div class="bg-white/[0.03] rounded-3xl p-8 border border-white/[0.06] hover:border-pet-500/30 hover:bg-white/[0.05] transition-all duration-300 fade-up">
+          <div class="feature-icon bg-gradient-to-br from-emerald-500 to-emerald-700 mb-6 shadow-lg">
+            <span class="material-icons text-white text-2xl">monitor_heart</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">健康追踪</h3>
+          <p class="text-gray-400 leading-relaxed">记录体重、饮水、喂食、疫苗、驱虫等健康数据。图表展示变化趋势，疫苗提醒不错过重要时间。</p>
+        </div>
+        <!-- 宠物档案 -->
+        <div class="bg-white/[0.03] rounded-3xl p-8 border border-white/[0.06] hover:border-pet-500/30 hover:bg-white/[0.05] transition-all duration-300 fade-up">
+          <div class="feature-icon bg-gradient-to-br from-amber-500 to-orange-600 mb-6 shadow-lg">
+            <span class="material-icons text-white text-2xl">folder_special</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">宠物档案</h3>
+          <p class="text-gray-400 leading-relaxed">创建完整的宠物档案——名字、品种、生日、绝育状态。自定义头像，记录相伴的每一天。</p>
+        </div>
+        <!-- 多宠物支持 -->
+        <div class="bg-white/[0.03] rounded-3xl p-8 border border-white/[0.06] hover:border-pet-500/30 hover:bg-white/[0.05] transition-all duration-300 fade-up">
+          <div class="feature-icon bg-gradient-to-br from-sky-500 to-sky-700 mb-6 shadow-lg">
+            <span class="material-icons text-white text-2xl">pets</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">多宠物支持</h3>
+          <p class="text-gray-400 leading-relaxed">家里有多只毛孩子？PetBook 支持添加多只宠物，轻松切换，分别管理每只宠物的照片和健康记录。</p>
+        </div>
+        <!-- iCloud 同步 -->
+        <div class="bg-white/[0.03] rounded-3xl p-8 border border-white/[0.06] hover:border-pet-500/30 hover:bg-white/[0.05] transition-all duration-300 fade-up">
+          <div class="feature-icon bg-gradient-to-br from-blue-500 to-blue-700 mb-6 shadow-lg">
+            <span class="material-icons text-white text-2xl">cloud_sync</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">iCloud 同步</h3>
+          <p class="text-gray-400 leading-relaxed">开启 iCloud 同步，在所有设备间自动同步数据。换手机也不用担心丢失珍贵的记忆。</p>
+        </div>
+        <!-- 隐私安全 -->
+        <div class="bg-white/[0.03] rounded-3xl p-8 border border-white/[0.06] hover:border-pet-500/30 hover:bg-white/[0.05] transition-all duration-300 fade-up">
+          <div class="feature-icon bg-gradient-to-br from-gray-500 to-gray-700 mb-6 shadow-lg">
+            <span class="material-icons text-white text-2xl">shield</span>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">隐私安全</h3>
+          <p class="text-gray-400 leading-relaxed">所有数据仅存储在你的设备或 iCloud 中，我们无法访问任何用户数据。你的宠物记忆完全属于你。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 支持的宠物类型 -->
+  <section id="pets" class="py-20 bg-gradient-to-b from-dark-900 via-dark-800 to-dark-900">
+    <div class="max-w-4xl mx-auto px-6 text-center fade-up">
+      <h2 class="font-display text-2xl font-bold text-white mb-4">支持记录的宠物类型</h2>
+      <p class="text-gray-500 mb-10">无论是什么毛孩子，都能找到归属</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <div class="px-6 py-3 bg-white/[0.04] border border-white/[0.08] rounded-2xl flex items-center gap-2">
+          <span class="material-icons text-pet-400">pets</span>
+          <span class="text-gray-300">狗</span>
+        </div>
+        <div class="px-6 py-3 bg-white/[0.04] border border-white/[0.08] rounded-2xl flex items-center gap-2">
+          <span class="material-icons text-pet-400">pets</span>
+          <span class="text-gray-300">猫</span>
+        </div>
+        <div class="px-6 py-3 bg-white/[0.04] border border-white/[0.08] rounded-2xl flex items-center gap-2">
+          <span class="material-icons text-pet-400">pets</span>
+          <span class="text-gray-300">鸟</span>
+        </div>
+        <div class="px-6 py-3 bg-white/[0.04] border border-white/[0.08] rounded-2xl flex items-center gap-2">
+          <span class="material-icons text-pet-400">pets</span>
+          <span class="text-gray-300">兔子</span>
+        </div>
+        <div class="px-6 py-3 bg-white/[0.04] border border-white/[0.08] rounded-2xl flex items-center gap-2">
+          <span class="material-icons text-pet-400">pets</span>
+          <span class="text-gray-300">仓鼠</span>
+        </div>
+        <div class="px-6 py-3 bg-white/[0.04] border border-white/[0.08] rounded-2xl flex items-center gap-2">
+          <span class="material-icons text-pet-400">pets</span>
+          <span class="text-gray-300">鱼</span>
+        </div>
+        <div class="px-6 py-3 bg-white/[0.04] border border-white/[0.08] rounded-2xl flex items-center gap-2">
+          <span class="material-icons text-pet-400">pets</span>
+          <span class="text-gray-300">爬行动物</span>
+        </div>
+        <div class="px-6 py-3 bg-white/[0.04] border border-white/[0.08] rounded-2xl flex items-center gap-2">
+          <span class="material-icons text-pet-400">pets</span>
+          <span class="text-gray-300">其他</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 多语言支持 -->
+  <section class="py-16 bg-dark-900">
+    <div class="max-w-4xl mx-auto px-6 text-center fade-up">
+      <h2 class="font-display text-2xl font-bold text-white mb-4">多语言支持</h2>
+      <p class="text-gray-500 mb-8">选择你熟悉的语言</p>
+      <div class="flex flex-wrap justify-center gap-6">
+        <div class="px-8 py-4 bg-white/[0.04] border border-white/[0.08] rounded-2xl">
+          <div class="text-pet-400 font-display font-bold text-lg">中文</div>
+          <div class="text-gray-500 text-sm">简体中文</div>
+        </div>
+        <div class="px-8 py-4 bg-white/[0.04] border border-white/[0.08] rounded-2xl">
+          <div class="text-pet-400 font-display font-bold text-lg">English</div>
+          <div class="text-gray-500 text-sm">English</div>
+        </div>
+        <div class="px-8 py-4 bg-white/[0.04] border border-white/[0.08] rounded-2xl">
+          <div class="text-pet-400 font-display font-bold text-lg">日本語</div>
+          <div class="text-gray-500 text-sm">Japanese</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载区域 -->
+  <section id="download" class="py-24 bg-gradient-to-b from-dark-900 to-dark-800 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-pet-500 rounded-full blur-[200px]"></div>
+    </div>
+    <div class="max-w-4xl mx-auto px-6 text-center relative z-10 fade-up">
+      <div class="w-20 h-20 bg-gradient-to-br from-pet-400 to-pet-600 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-xl">
+        <span class="material-icons text-white text-4xl">pets</span>
+      </div>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-white mb-4">开始记录美好时光</h2>
+      <p class="text-gray-400 text-lg mb-10 max-w-lg mx-auto">
+        在 App Store 免费下载 PetBook，给你的毛孩子一份专属的成长礼物。
+      </p>
+      <a href="https://apps.apple.com/app/id6763690838" class="inline-flex items-center gap-3 px-10 py-4 bg-white text-dark-900 rounded-2xl text-lg font-semibold hover:bg-gray-100 transition-all hover:scale-105 shadow-xl">
+        <span class="material-icons text-3xl">apple</span>
+        <div class="text-left">
+          <div class="text-xs text-gray-500 font-normal">Download on the</div>
+          <div class="font-display">App Store</div>
+        </div>
+      </a>
+      <p class="text-gray-600 text-sm mt-6">需要 iOS 17.6 或更高版本 | iPhone & iPad</p>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark-900 border-t border-white/5 py-12">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 bg-gradient-to-br from-pet-400 to-pet-600 rounded-lg flex items-center justify-center">
+            <span class="material-icons text-white text-sm">pets</span>
+          </div>
+          <span class="font-display font-bold text-white">PetBook</span>
+        </div>
+        <div class="flex items-center gap-6 text-sm text-gray-500">
+          <a href="https://petbook.yuzhouye.top/privacy.html" class="hover:text-white transition-colors">隐私政策</a>
+          <a href="https://petbook.yuzhouye.top/terms.html" class="hover:text-white transition-colors">用户协议</a>
+          <a href="mailto:yuzhouyeapp@163.com" class="hover:text-white transition-colors">联系我们</a>
+        </div>
+        <p class="text-gray-600 text-sm">&copy; 2025 PetBook. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>

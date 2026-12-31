@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>早 ZAO 锁屏提醒 · 在灵动岛显示专注短句和分时计划</title>
+<meta name="description" content="把想记住的一句话放在锁屏和灵动岛上。输入文字或表情，也可以按时间段切换提醒，比如上午专注工作，午后提醒喝水。灵动岛显示需要兼容的 iPhone。">
+<link rel="canonical" href="https://zao.yuzhouye.top/">
+<meta property="og:title" content="早 ZAO 锁屏提醒 · 在灵动岛显示专注短句和分时计划">
+<meta property="og:description" content="把想记住的一句话放在锁屏和灵动岛上。输入文字或表情，也可以按时间段切换提醒，比如上午专注工作，午后提醒喝水。灵动岛显示需要兼容的 iPhone。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zao.yuzhouye.top/">
+<meta name="apple-itunes-app" content="app-id=6760875728">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#FFF7ED', 100: '#FFEDD5', 200: '#FED7AA', 300: '#FDBA74', 400: '#FB923C',
+              500: '#F97316', 600: '#EA580C', 700: '#C2410C', 800: '#9A3412', 900: '#7C2D12'
+            },
+            warm: {
+              50: '#FFFBEB', 100: '#FEF3C7', 200: '#FDE68A', 300: '#FCD34D', 400: '#FBBF24',
+              500: '#F59E0B', 600: '#D97706', 700: '#B45309', 800: '#92400E', 900: '#78350F'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&display=swap');
+    .font-serif-cn { font-family: 'Noto Serif SC', serif; }
+    .hero-gradient {
+      background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 30%, #FED7AA 60%, #FDBA74 100%);
+    }
+    .dynamic-island {
+      background: #000;
+      border-radius: 36px;
+      padding: 12px 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .phone-mockup {
+      width: 280px;
+      height: 560px;
+      background: #000;
+      border-radius: 48px;
+      border: 4px solid #333;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.2);
+    }
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 60px;
+    }
+    .phone-notch {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 32px;
+      background: #000;
+      border-radius: 20px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .float-animation {
+      animation: floatY 3s ease-in-out infinite;
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease-out;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-white min-h-screen">
+
+  <!-- 导航栏 -->
+  <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-primary-100">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-gradient-to-br from-primary-400 to-primary-600 rounded-xl flex items-center justify-center text-white font-serif-cn font-bold text-lg shadow-md">
+          早
+        </div>
+        <span class="font-serif-cn font-bold text-xl text-gray-800">ZAO</span>
+      </div>
+      <div class="flex items-center gap-6 text-sm text-gray-600">
+        <a href="#features" class="hover:text-primary-600 transition-colors">功能</a>
+        <a href="#story" class="hover:text-primary-600 transition-colors">故事</a>
+        <a href="#download" class="hover:text-primary-600 transition-colors">下载</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero 区域 -->
+  <section class="hero-gradient min-h-screen flex items-center pt-20">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div class="animate__animated animate__fadeInLeft">
+        <div class="inline-block px-4 py-1.5 bg-primary-100 text-primary-700 rounded-full text-sm font-medium mb-6">
+          iPhone · iOS 18+
+        </div>
+        <h1 class="font-serif-cn text-6xl md:text-7xl font-black text-gray-900 mb-4 leading-tight">
+          早
+        </h1>
+        <p class="text-2xl md:text-3xl text-gray-700 font-serif-cn mb-2">
+          每次拿起手机，都是一次提醒
+        </p>
+        <p class="text-lg text-gray-500 mb-8 leading-relaxed max-w-lg">
+          灵动岛自律提醒工具。将你的座右铭、目标或待办事项放在灵动岛和锁屏上，让每一次亮屏都成为自律的契机。
+        </p>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 24px;font-size:15px;text-decoration:underline;text-underline-offset:5px;color:#77331a"><a href="lock-screen-reminder-zh-hans.html" lang="zh-Hans" style="color:inherit">iPhone 锁屏提醒文字预览 ↗</a><a href="lock-screen-reminder.html" lang="en" style="color:inherit">English</a><a href="lock-screen-reminder-zh-hant.html" lang="zh-Hant" style="color:inherit">繁體</a><a href="lock-screen-reminder-ja.html" lang="ja" style="color:inherit">日本語</a></div><div class="flex flex-wrap gap-4">
+          <a href="https://apps.apple.com/app/id6760875728" class="inline-flex items-center gap-2 px-8 py-3.5 bg-gray-900 text-white rounded-2xl text-base font-medium hover:bg-gray-800 transition-all hover:scale-105 shadow-lg">
+            <span class="material-icons text-xl">apple</span>
+            App Store 下载
+          </a>
+          <a href="#features" class="inline-flex items-center gap-2 px-8 py-3.5 border-2 border-gray-300 text-gray-700 rounded-2xl text-base font-medium hover:border-primary-400 hover:text-primary-600 transition-all">
+            了解更多
+            <span class="material-icons text-xl">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+      <div class="flex justify-center animate__animated animate__fadeInRight">
+        <div class="float-animation">
+          <div class="phone-mockup">
+            <div class="phone-notch">
+              <span style="color: #FB923C; font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 13px;">专注</span>
+              <span class="material-icons" style="color: #FB923C; font-size: 16px;">notifications_active</span>
+            </div>
+            <div class="phone-screen">
+              <div style="margin-top: 40px; text-align: center;">
+                <div style="color: #FDBA74; font-size: 14px; margin-bottom: 8px;">灵动岛提醒</div>
+                <div style="font-family: 'Noto Serif SC', serif; color: white; font-size: 48px; font-weight: 900; margin-bottom: 16px;">专注</div>
+                <div style="color: #94a3b8; font-size: 13px;">你为什么拿起了手机?</div>
+              </div>
+              <div style="margin-top: auto; margin-bottom: 80px; display: flex; gap: 12px;">
+                <div style="background: rgba(255,255,255,0.1); border-radius: 12px; padding: 8px 16px; color: #e2e8f0; font-size: 13px;">记得</div>
+                <div style="background: rgba(249,115,22,0.3); border-radius: 12px; padding: 8px 16px; color: #FB923C; font-size: 13px; border: 1px solid rgba(249,115,22,0.5);">专注</div>
+                <div style="background: rgba(255,255,255,0.1); border-radius: 12px; padding: 8px 16px; color: #e2e8f0; font-size: 13px;">学习</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 灵感故事 -->
+  <section id="story" class="py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-6 text-center fade-up">
+      <span class="material-icons text-5xl text-primary-400 mb-4 block">auto_stories</span>
+      <h2 class="font-serif-cn text-3xl md:text-4xl font-bold text-gray-900 mb-6">灵感之源</h2>
+      <div class="bg-warm-50 rounded-3xl p-8 md:p-12 text-left border border-warm-200">
+        <p class="text-lg text-gray-600 leading-relaxed mb-4">
+          少年鲁迅因一次迟到，在课桌上刻下了一个<span class="font-serif-cn font-bold text-primary-600 text-xl">"早"</span>字，
+          从此每日早起、刻苦自学，再未迟到。一个简单的字，承载了一份对自律的坚定。
+        </p>
+        <p class="text-lg text-gray-600 leading-relaxed">
+          受此启发，<span class="font-bold text-gray-800">早 ZAO</span> 将你的提醒词放在灵动岛上——
+          如同刻在课桌上的"早"字，每次拿起手机时都能看到，时刻提醒自己保持专注。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能特性 -->
+  <section id="features" class="py-24 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16 fade-up">
+        <h2 class="font-serif-cn text-3xl md:text-4xl font-bold text-gray-900 mb-4">核心功能</h2>
+        <p class="text-gray-500 text-lg">简单而有力的自律工具</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- 功能卡片 -->
+        <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 fade-up">
+          <div class="w-14 h-14 bg-gradient-to-br from-primary-400 to-primary-600 rounded-2xl flex items-center justify-center mb-6 shadow-md">
+            <span class="material-icons text-white text-2xl">dynamic_feed</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">锁屏与灵动岛提醒</h3>
+          <p class="text-gray-500 leading-relaxed">开启实时活动后，在锁屏上查看提醒。灵动岛需要兼容的 iPhone，系统可能结束实时活动。</p>
+        </div>
+        <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 fade-up">
+          <div class="w-14 h-14 bg-gradient-to-br from-warm-400 to-warm-600 rounded-2xl flex items-center justify-center mb-6 shadow-md">
+            <span class="material-icons text-white text-2xl">edit_note</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">自定义文字</h3>
+          <p class="text-gray-500 leading-relaxed">输入任意短语或选择预设提醒词——记得、专注、喝水、运动、学习……还可以添加 Emoji 让它更有趣。</p>
+        </div>
+        <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 fade-up">
+          <div class="w-14 h-14 bg-gradient-to-br from-primary-500 to-warm-500 rounded-2xl flex items-center justify-center mb-6 shadow-md">
+            <span class="material-icons text-white text-2xl">workspace_premium</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">一次购买，永久去广告</h3>
+          <p class="text-gray-500 leading-relaxed">免费使用全部功能。不喜欢广告？一杯咖啡的价格，终身去除广告，无订阅，无隐藏收费。</p>
+        </div>
+        <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 fade-up">
+          <div class="w-14 h-14 bg-gradient-to-br from-green-400 to-green-600 rounded-2xl flex items-center justify-center mb-6 shadow-md">
+            <span class="material-icons text-white text-2xl">bolt</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">即开即用</h3>
+          <p class="text-gray-500 leading-relaxed">无需注册，无需登录。打开应用，输入文字，点击开始——你的灵动岛提醒立刻生效。</p>
+        </div>
+        <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 fade-up">
+          <div class="w-14 h-14 bg-gradient-to-br from-sky-400 to-sky-600 rounded-2xl flex items-center justify-center mb-6 shadow-md">
+            <span class="material-icons text-white text-2xl">translate</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">中英双语</h3>
+          <p class="text-gray-500 leading-relaxed">完整支持简体中文与英文，可在应用内自由切换语言，或跟随系统设置自动适配。</p>
+        </div>
+        <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 fade-up">
+          <div class="w-14 h-14 bg-gradient-to-br from-rose-400 to-rose-600 rounded-2xl flex items-center justify-center mb-6 shadow-md">
+            <span class="material-icons text-white text-2xl">lock</span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">隐私优先</h3>
+          <p class="text-gray-500 leading-relaxed">所有数据仅存储在你的设备本地，不收集任何个人信息，不需要网络即可使用核心功能。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载区域 -->
+  <section id="download" class="py-24 bg-gradient-to-br from-gray-900 to-gray-800">
+    <div class="max-w-4xl mx-auto px-6 text-center fade-up">
+      <div class="w-20 h-20 bg-gradient-to-br from-primary-400 to-primary-600 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-xl">
+        <span class="font-serif-cn text-white text-4xl font-black">早</span>
+      </div>
+      <h2 class="font-serif-cn text-3xl md:text-4xl font-bold text-white mb-4">从今天开始自律</h2>
+      <p class="text-gray-400 text-lg mb-10 max-w-lg mx-auto">
+        在 App Store 免费下载「早 ZAO」，让灵动岛成为你的自律伙伴。
+      </p>
+      <a href="https://apps.apple.com/app/id6760875728" class="inline-flex items-center gap-3 px-10 py-4 bg-white text-gray-900 rounded-2xl text-lg font-semibold hover:bg-gray-100 transition-all hover:scale-105 shadow-xl">
+        <span class="material-icons text-3xl">apple</span>
+        <div class="text-left">
+          <div class="text-xs text-gray-500 font-normal">Download on the</div>
+          <div>App Store</div>
+        </div>
+      </a>
+      <p class="text-gray-500 text-sm mt-6">需要 iOS 18.0 或更高版本 | iPhone</p>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-gray-900 border-t border-gray-800 py-12">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 bg-gradient-to-br from-primary-400 to-primary-600 rounded-lg flex items-center justify-center text-white font-serif-cn font-bold text-sm">
+            早
+          </div>
+          <span class="font-serif-cn font-bold text-white">ZAO</span>
+        </div>
+        <div class="flex items-center gap-6 text-sm text-gray-400">
+          <a href="https://zao.yuzhouye.top/privacy.html" class="hover:text-white transition-colors">隐私政策</a>
+          <a href="https://zao.yuzhouye.top/terms.html" class="hover:text-white transition-colors">用户协议</a>
+        </div>
+        <p class="text-gray-500 text-sm">&copy; 2025 ZAO. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 滚动渐显动画
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

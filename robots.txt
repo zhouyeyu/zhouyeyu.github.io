@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://zhouyeyu.com/sitemap.xml
 Sitemap: https://zhouyeyu.com/tools/sitemap.xml
+Sitemap: https://zhouyeyu.com/apps/sitemap.xml

@@ -1,0 +1,11 @@
+# LogLive
+
+> Pick the moment you want to keep. Import Apple Log or standard video, apply a LUT and choose up to three seconds of motion. Select the key photo, save to Photos and press and hold to play it back.
+
+## Guides
+- [Video to Live Photo Guide & Key Photo Preview](https://zhouyeyu.com/apps/loglive/video-to-live-photo.html)
+- [视频转实况照片教程与封面预览](https://zhouyeyu.com/apps/loglive/video-to-live-photo-zh-hans.html)
+- [影片轉原況照片教學與封面預覽](https://zhouyeyu.com/apps/loglive/video-to-live-photo-zh-hant.html)
+- [動画からLive Photosを作る手順とキー写真のプレビュー](https://zhouyeyu.com/apps/loglive/video-to-live-photo-ja.html)
+
+- [Support](https://zhouyeyu.com/apps/loglive/support.html)
